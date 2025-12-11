@@ -1,0 +1,264 @@
+/* FAZI Promotion Modal Styles - Matching ManageFundsModal */
+
+.balancemodal .modal-content {
+    background-color: #000;
+}
+
+.balancemodal .modal-header h5.modal-title {
+    color: #fff;
+}
+
+.balancemodal .modal-header .btn-close {
+    --bs-btn-close-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23000'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e");
+    opacity: 1;
+    background-color: #fff;
+    border-radius: 50%;
+}
+
+.balancemodal .form-control {
+    border: 1px solid #cc2929;
+    background-color: #000;
+    color: #fff;
+    border-radius: 17px;
+}
+
+.balancemodal .form-select {
+    border: 1px solid #cc2929;
+    background-color: #000;
+    color: #fff;
+    border-radius: 17px;
+}
+
+.balancemodal .form-group label {
+    color: #fff;
+    padding-bottom: 5px;
+}
+
+.depositform .form-group {
+    margin-bottom: 10px;
+}
+
+.namecombine {
+    display: flex;
+    gap: 10px;
+}
+
+.balancemodal .form-control::placeholder {
+    color: #fff;
+    font-size: 13px;
+}
+
+.balancemodal .form-group .btn-success {
+    background-color: #000;
+    background: linear-gradient(#cc2929 0%, #a61919 100%);
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    border: 0;
+}
+
+/* Modal Backdrop */
+.import-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+/* Modal Content */
+.modal-dialog {
+    border-radius: 8px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    transform: scale(0.95);
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+/* Show Modal (Fade-in) */
+.import-modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.import-modal.show .modal-dialog {
+    transform: scale(1);
+}
+
+/* Hide Modal (Fade-out) */
+.import-modal:not(.show) {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* React Select Styling */
+.depositform .form-group .css-13cymwt-control,
+.depositform .form-group .css-t3ipsp-control {
+    background-color: hsl(0deg 0% 0% / 0%);
+    border-color: #cc2929;
+    border-radius: 12px;
+}
+
+.depositform .form-group .css-1nmdiq5-menu {
+    background-color: hsl(0deg 0% 0%);
+    color: #fff;
+}
+
+.depositform .form-group .css-tr4s17-option {
+    background-color: #a61919;
+}
+
+.depositform .form-group .css-d7l1ni-option {
+    background-color: #000000;
+}
+
+.depositform .form-group .css-t3ipsp-control {
+    border-color: #a61919;
+    box-shadow: 0 0 0 1px #a61919;
+}
+
+.depositform .form-group .css-1dimb5e-singleValue {
+    color: hsl(0deg 0% 100%);
+}
+
+/* Multi-select specific styles */
+.basic-multi-select .select__control {
+    background-color: #000 !important;
+    border-color: #cc2929 !important;
+    border-radius: 17px !important;
+}
+
+.basic-multi-select .select__control--is-focused {
+    border-color: #a61919 !important;
+    box-shadow: 0 0 0 1px #a61919 !important;
+}
+
+.basic-multi-select .select__menu {
+    background-color: #000 !important;
+    border: 1px solid #cc2929 !important;
+}
+
+.basic-multi-select .select__option {
+    background-color: #000 !important;
+    color: #fff !important;
+}
+
+.basic-multi-select .select__option--is-focused {
+    background-color: #a61919 !important;
+}
+
+.basic-multi-select .select__option--is-selected {
+    background-color: #cc2929 !important;
+}
+
+.basic-multi-select .select__multi-value {
+    background-color: #cc2929 !important;
+    border-radius: 4px !important;
+}
+
+.basic-multi-select .select__multi-value__label {
+    color: #fff !important;
+}
+
+.basic-multi-select .select__input-container {
+    color: #fff !important;
+}
+
+.basic-multi-select .select__placeholder {
+    color: #fff !important;
+}
+
+/* Alert styling */
+.alert-info {
+    background-color: #000;
+    border-color: #cc2929;
+    color: #fff;
+}
+
+/* Spinner */
+.spinner-border {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    vertical-align: text-bottom;
+    border: 0.15em solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spinner-border 0.75s linear infinite;
+}
+
+@keyframes spinner-border {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Textarea styling */
+.balancemodal textarea.form-control {
+    border: 1px solid #cc2929;
+    background-color: #000;
+    color: #fff;
+    border-radius: 17px;
+    resize: vertical;
+}
+
+/* Form text styling */
+.form-text {
+    color: #ccc !important;
+    font-size: 12px;
+}
+
+/* Radio button styling */
+.balancemodal .form-check-input {
+    background-color: #000;
+    border-color: #cc2929;
+    border-radius: 50%;
+}
+
+.balancemodal .form-check-input:checked {
+    background-color: #cc2929;
+    border-color: #cc2929;
+}
+
+.balancemodal .form-check-input:focus {
+    border-color: #a61919;
+    box-shadow: 0 0 0 0.25rem rgba(204, 41, 41, 0.25);
+}
+
+.balancemodal .form-check-label {
+    color: #fff;
+    margin-left: 8px;
+}
+
+.balancemodal .form-check {
+    margin-bottom: 8px;
+}
+
+/* Responsive design */
+@media screen and (max-width: 768px) {
+    .namecombine {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .modal-dialog {
+        margin: 10px;
+        max-width: calc(100% - 20px);
+    }
+}
+
+.form-group {
+    margin-top: 10px;
+}
+
+.spinner-border-parent {
+    color: #bbb
+}

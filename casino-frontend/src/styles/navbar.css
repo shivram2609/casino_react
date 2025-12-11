@@ -1,0 +1,233 @@
+.navbar {
+    background-color: #0b0e1e;
+    padding: 14px 0 14px 0;
+}
+
+.searchgame {
+    position: relative;
+}
+
+.searchgame span svg {
+    height: 20px;
+    width: 20px;
+    fill: #CC2929;
+    rotate: 82deg;
+}
+
+.signupbtnlist {
+    border: 1px solid #CC2929;
+    border-radius: 10px;
+    padding: 4px 0 4px 0;
+}
+
+.navbar .btn-outline-light {
+    border: 0px;
+}
+
+.navbar .btn-custom {
+    color: #fff;
+    position: relative;
+}
+
+.navbar .btn:hover {
+    color: #fff;
+    background-color: transparent;
+}
+
+.navbar .btn-custom:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 2px;
+    width: 100%;
+    height: 50%;
+    border-right: 1px solid #fff;
+    border-radius: 0;
+    transform: rotate(12deg);
+}
+
+.rightnav .dropdown .btn-secondary {
+    background-color: transparent;
+    border: 0;
+}
+
+.notification svg {
+    fill: #CC2929;
+    height: 20px;
+    width: 20px;
+}
+
+.rightnav .dropdown-menu[data-bs-popper] {
+    top: 100%;
+    right: 0;
+    left: auto;
+    margin-top: var(--bs-dropdown-spacer);
+    --bs-dropdown-min-width: 9rem;
+    background-color: #be2729;
+    /* padding-left: 10px; */
+    padding: 12px 0px 0 0px;
+}
+
+.rightnav .dropdown-menu[data-bs-popper] li {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 400;
+    text-align: center;
+    padding: 5px;
+    cursor: pointer;
+}
+
+.rightnav .dropdown-menu[data-bs-popper] li:hover {
+    background-color: #970303;
+}
+
+.dropdown-divider {
+    height: 0;
+    margin: var(--bs-dropdown-divider-margin-y) 0;
+    overflow: hidden;
+    border-top: 1px solid #fff;
+    opacity: 1;
+}
+
+.dropdown-item {
+    color: #fff;
+    font-weight: bold;
+}
+
+.rightnav .dropdown-menu[data-bs-popper] li:last-child {
+    padding: 0;
+}
+
+.addmoney p {
+    margin: 0;
+    border: 1px solid #cc2929;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    margin-right: 10px;
+    color: #fff;
+}
+
+.addmoney p span.balance {
+    font-size: 18px;
+}
+
+.addmoney p span {
+    color: #fff;
+    font-size: 22px;
+}
+
+.navbar .notification {
+    border: 1px solid #CC2929;
+    margin-right: 10px;
+    padding: 10px 13px;
+    border-radius: 8px;
+}
+
+.navbar .btn-custom.active {
+    /* background: #CC2929;
+    background: linear-gradient(180deg, #CC2929 0%, #A61919 100%);
+    -webkit-text-fill-color: #000; */
+    color: #fff;
+    border: 0;
+    font-weight: 600;
+    /* padding: 10px 20px;
+    margin-right: 20px; */
+}
+
+.navbar .btn.btn-outline-light.active {
+    background: transparent;
+    /* border: 1px solid #37d66f;
+    background: linear-gradient(180deg, #CC2929 0%, #A61919 100%);
+    -webkit-text-fill-color: #000; */
+    color: #fff;
+    border: 0;
+    font-weight: 600;
+    /* padding: 10px 20px; */
+    /* margin-right: 20px; */
+}
+
+@media screen and (max-width: 991px) {
+    .navbar-brand img {
+        width: 200px;
+    }
+
+    .navbar .btn-outline-light {
+        padding: 6px 14px;
+        font-size: 14px;
+    }
+
+    .navbar .btn-custom.active {
+        padding: 6px 14px;
+        font-size: 14px;
+        border: 1px solid #CC2929;
+    }
+
+    .navbar .btn.btn-outline-light.active {
+        padding: 6px 14px;
+        font-size: 14px;
+        border: 1px solid #CC2929;
+        margin-right: 0;
+    }
+
+    .navbar .btn-custom {
+        padding: 6px 14px;
+        font-size: 14px;
+    }
+
+    .navbar {
+        padding: 12px 0;
+    }
+}
+
+@media screen and (max-width: 420px) {
+    .navbar-brand img {
+        width: 160px;
+    }
+
+    .navbar .btn-custom {
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+
+    .navbar .btn-outline-light {
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+
+    .navbar .btn-custom.active {
+        padding: 4px 8px;
+        font-size: 12px;
+        border: 1px solid #CC2929;
+    }
+
+    .navbar .btn.btn-outline-light.active {
+        padding: 4px 8px;
+        font-size: 12px;
+        border: 1px solid #CC2929;
+        margin-right: 0;
+    }
+
+    .addmoney p {
+        margin: 0;
+        border: 1px solid #cc2929;
+        padding: 4px 10px 1px 10px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        margin-right: 0;
+        color: #fff;
+    }
+
+    .addmoney p span {
+        color: #fff;
+        font-size: 20px;
+    }
+
+    .addmoney p span.balance {
+        font-size: 14px;
+        position: relative;
+        top: -2px;
+    }
+}

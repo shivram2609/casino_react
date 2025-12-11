@@ -1,0 +1,419 @@
+<html xmlns="http://www.w3.org/1999/xhtml"  > 
+<head lang="en">
+	<meta http-equiv="content-type" content="text/html;charset=utf-8">
+	<title>Casino Spin and Win</title>
+	<!-- Framework CSS -->
+	<link rel="stylesheet" href="assets/blueprint-css/screen.css" type="text/css" media="screen, projection">
+	<link rel="stylesheet" href="assets/blueprint-css/print.css" type="text/css" media="print">
+	<link href="styles/shCore.css" rel="stylesheet" type="text/css" >
+	<link href="styles/shCoreDefault.css" rel="stylesheet" type="text/css" >
+	<link href="styles/shThemeDefault.css" rel="stylesheet" type="text/css" >
+	
+	<!--[if lt IE 8]><link rel="stylesheet" href="assets/blueprint-css/ie.css" type="text/css" media="screen, projection"><![endif]-->
+	<link rel="stylesheet" href="assets/blueprint-css/plugins/fancy-type/screen.css" type="text/css" media="screen, projection">
+	<style type="text/css" media="screen">
+		p, table, hr, .box { margin-bottom:25px; }
+		.box p { margin-bottom:10px; }
+	</style>
+	
+	<script type="text/javascript" src="scripts/shCore.js"></script>
+	<script type="text/javascript" src="scripts/shBrushJScript.js"></script>
+	<script type="text/javascript" src="scripts/shBrushXml.js"></script>
+</head>
+
+
+<body>
+	<div class="container">
+	
+		<h3 class="center alt">&ldquo;Casino Spin and Win&rdquo; Documentation by &ldquo;Code This Lab S.r.l.&rdquo; v1.0</h3>
+		
+		<hr>
+		
+		<h1 class="center">&ldquo;Casino Spin and Win&rdquo;</h1>
+		
+		<div class="borderTop">
+			<div class="span-6 colborder info prepend-1">
+				<p class="prepend-top">
+					<strong>
+					Created: 10/11/2017<br>
+					By: <a href="http://www.codethislab.com" target="_blank">Code This Lab S.r.l.</a><br>
+					Email: <a href="mailto:info@codethislab.com">info@codethislab.com</a>
+					</strong>
+				</p>
+			</div><!-- end div .span-6 -->		
+	
+			<div class="span-12 last">
+				<p class="prepend-top append-0">Thank you for purchasing our game. If you have any questions that are beyond the scope of this help file, please feel free to email via user page contact form <a href="http://codecanyon.net/user/codethislab?ref=codethislab">here</a>. Thanks so much!</p>
+			</div>
+		</div><!-- end div .borderTop -->
+		
+		<hr>
+		
+		<h2 id="toc" class="alt">Table of Contents</h2>
+		<ol class="alpha">
+			<li><a href="#desc">Description</a></li>
+			<li><a href="#content">Folder Contents</a></li>
+			<li><a href="#start">Getting Started</a></li>
+			<li><a href="#htmlStructure">HTML Structure</a></li>
+			<li><a href="#cssFiles">CSS Files and Structure</a></li>
+			<li><a href="#javascript">Source Code</a></li>
+			<li><a href="#game_function">Game functions</a></li>
+			<li><a href="#change_graphics">Change Graphic</a></li>
+			<li><a href="#disable_sound">Disable Sounds</a></li>
+                        <li><a href="#wheel_customization">Wheel Customization</a></li>
+			<li><a href="#wp">Wordpress Plugin</a></li>
+		</ol>
+		
+		<hr>
+		
+		<h3 id="desc"><strong>A) Description</strong> - <a href="#toc">top</a></h3>
+		<p>Casino Spin and Win is a HTML5 Casino Game. Spin the Wheel and try your luck!<br>
+			
+			<br>
+			The ZIP package contains the game with 768x1280 resolution that scales to fit the whole screen device<br>
+			Just warning that for very wide screens, the game may not be perfectly full screen.
+			The game is fully compatible with all most common mobile devices.<br>
+			Sounds are enabled for mobile but we can't grant full audio compatibility on all mobile devices due to some well-know issue between some mobile-browser and HTML5.
+			So if you want to avoid sound loading, please read <a href="#disable_sound">Disable Sound</a> section). <br>
+			<strong>WARNING:</strong> Sounds can't be enabled for Windows Phone as this kind of device have unsolved issues with 'audio' and 'video' tag.
+			
+		</p>
+		<hr>
+		
+		<h3 id="content"><strong>B) Folder Contents</strong> - <a href="#toc">top</a></h3>
+		<p>
+			The item package contains the following folders:
+			<ul>
+			<li><strong>ctl_arcade_wp_plugin</strong>:<br> This folder contains the game version (zip file inside) that can be used with wordpress plugin <a href="https://codecanyon.net/item/ctl-arcade-wordpress-plugin/13856421">CTL Arcade</a><br/><br/></li>
+			<li><strong>game</strong>:<br> This folder contains the full source code that you can edit as you need.<br/><br/></li>
+			<li><strong>live_demo</strong>:<br>This folder contains the obfuscated version of the game. <strong>WARNING</strong>: you should use this version if you don't have to edit the original game.<br/><br/></li>
+			<li><strong>readme</strong>:<br>This folder contains the readme of the game.
+			</ul>
+		</p>
+		<hr>    
+		
+		<h3 id="start"><strong>C)Getting Started</strong> - <a href="#toc">top</a></h3>
+			<p>To install the game just upload on your server the game folder live_demo.
+			
+			<ul>
+				<li><strong>Game Embedding: </strong>The proper way to embed the game is in a full-screen web page or in an iframe.<br>
+                                        In the first case the game will fit the screen size, in the second, that of the iframe.<br>
+                                        If the iframe size matches that of the screen, the game will fit accordingly.<br> 
+                                        The alignment will be proportioned to the aspect ratio of the game.<br>
+                                        To install the game in a WordPress website, we suggest to use our plugin <a href="http://codecanyon.net/item/ctl-arcade-wordpress-plugin/13856421?ref=codethislab"> CTL Arcade </a>. <br><br>
+
+				<li> <strong>Localization:</strong> You can easily change game text for different languages, changing string in <strong>CLang.js</strong></li>
+				
+				<pre class="brush: js">
+                                    var TEXT_PRELOADER_CONTINUE = "START";
+                                    var TEXT_GAMEOVER  = "I'M SORRY, NO MORE CREDITS TO PLAY\nRECHARGE?";
+                                    var TEXT_CREDITS   = "CREDITS";
+                                    var TEXT_SPIN      = "SPIN";
+                                    var TEXT_PLUS      = "+";
+                                    var TEXT_MIN       = "-";
+                                    var TEXT_CURRENCY  = "$";
+                                    var TEXT_WIN       = "WIN";
+                                    var TEXT_FREESPIN    =  "FREE SPIN";
+                                    var TEXT_ARE_SURE = "ARE YOU SURE?";
+
+                                    var TEXT_HELP1     = 'CLICK ON "+" or "-" BUTTONS TO SELECT YOUR BET. PRIZE WILL VARY ACCORDING TO THE WAGER.';
+                                    var TEXT_HELP3     = "SPIN OR SWIPE ON THE WHEEL TO PLAY!";
+
+                                    var TEXT_SHARE_IMAGE = "200x200.jpg";
+                                    var TEXT_SHARE_TITLE = "Congratulations!";
+                                    var TEXT_SHARE_MSG1 = "You collected <strong>";
+                                    var TEXT_SHARE_MSG2 = " points</strong>!<br><br>Share your score with your friends!";
+                                    var TEXT_SHARE_SHARE1 = "My score is ";
+                                    var TEXT_SHARE_SHARE2 = " points! Can you do better?";
+				</pre>
+			</ul>
+			</p>
+		<hr>
+		
+		<h3 id="htmlStructure"><strong>D)HTML Structure</strong> - <a href="#toc">top</a></h3>
+		<p>This game have the canvas tag in the body. The ready event into the body calls the main function of the game: CMain(). 
+		<br>The head section declares all the javascript functions of the game. The whole project uses a typical object-oriented approach.<br> 
+		In the init function there are 7 mapped <a href="#events">events</a> that can be useful eventually for stats</p>
+		
+		<pre class="brush: js">
+			<body  ondragstart="return false;" ondrop="return false;" >
+                        <script>
+                         $(document).ready(function(){
+                                $(oMain).on("recharge", function (evt) {
+                                            //THIS EVENT IS TRIGGERED WHEN USER WANT TO RECHARGE MONEY. CAN BE USEFUL TO CONTROL USER BALANCE 
+                                });
+                                $(oMain).on("start_session", function(evt) {
+                                             //THIS EVENT IS TRIGGERED WHEN PLAY BUTTON IN MENU SCREEN IS CLICKED
+                                });
+
+                                $(oMain).on("end_session", function(evt) {
+                                             //THIS EVENT IS TRIGGERED WHEN GAME IS OVER OR THE EXIT BUTTON IS CLICKED.
+                                });
+
+                                $(oMain).on("save_score", function(evt,iScore) {
+                                             //THIS EVENT IS TRIGGERED WHEN REELS STOPS AFTER A SPIN. IT CAN BE USEFUL TO CALL PHP SCRIPTS (NOT PROVIDED IN THE PACKAGE) THAT SAVE THE SCORE.
+                                });
+
+                                $(oMain).on("show_interlevel_ad", function(evt) {
+                                             //THIS EVENT IS TRIGGERED EVERY N SPIN. MAY BE USEFUL TO CALL ADS SCRIPT. PLEASE EDIT PARAM 'num_spin_ads_showing' in INDEX.HTML TO SET THIS VALUE.
+                                });
+
+                                $(oMain).on("share_event", function(evt,iScore) {
+                                             //THIS EVENT IS TRIGGERED WHEN USER CLICK EXIT BUTTON. CAN BE USEFUL TO CALL SHARING FEATURE SCRIPTS.
+                                });
+
+                                $(oMain).on("bet_placed", function (evt, iTotBet) {
+                                            //THIS EVENT IS TRIGGERED WHEN USER USE CURRENT BET TO PLAY A ROUND. CAN BE USEFUL TO CHECK USER BALANCE
+                                });
+                          });
+
+                        </script>
+
+                        <canvas id="canvas" class='ani_hack' width="768" height="1280"> </canvas>
+			</body>
+		</pre>
+		<li><strong>Game option:</strong> You can easily customize game setting when creating a new instance of the game in <strong>index.html</strong> file</li>
+				<pre class="brush: js">
+                                    var oMain = new CMain({
+                                            start_credit: 200,      //Starting credits value
+                                            start_bet: 10,          //Base starting bet. Will increment with multiplier in game
+                                            max_multiplier: 5,      //Max multiplier value
+             
+                                            bank_cash : 4000,       //Starting credits owned by the bank. When a player win, founds will be subtract from here. When a player lose or bet, founds will be added here. If bank is 0, players always lose, in order to fill the bank.
+                                            
+                                            wheel_spin_time: 12,    //Time (in seconds) of a spin
+                                            
+                                            //MONEY_WHEEL_SETTINGS sets the values and probability of each prize in the wheel. Value*max_multiplier shouldn't exceed 9999999.
+                                            //      -prize: THE AMOUNT WIN BY THE PLAYER;
+                                            //      -type: POINT IF THE PRIZE IS A MULTI-FREESPINS OR A STANDARD PRIZE
+                                            //      -background: THE BACKGROUND IMAGE NAME IN sprites/money_prize_images FOLDER
+                                            //      -textcolor: THE COLOR OF THE PRIZE TEXT
+                                            //      -textcolorstroke: THE COLOR STROKE OF THE PRIZE TEXT
+                                            //      -win_occurrence: THE OCCURENCY WIN OF THAT PRIZE. THE RATIO IS CALCULATED BY THE FORMULA: (single win occurrence/sum of all occurrence). For instance, the 1000 dollars prize here, have occurrence 1/116 because the sum of all slices occurrences is 116.
+                                            money_wheel_settings: [
+                                                {prize: 1000,   type: "prize", background: "bg_0", textcolor: "#ff7800",   textstrokecolor: "#FFFFFF",    win_occurrence:1},    
+                                                {prize: 0,      type: "prize", background: "bg_1", textcolor: "#FFFFFF",   textstrokecolor: "#a20303",    win_occurrence:16},    
+                                                {prize: 30,     type: "prize", background: "bg_2", textcolor: "#FFFFFF",   textstrokecolor: "#c203e3",    win_occurrence:4},    
+                                                {prize: 50,     type: "prize", background: "bg_3", textcolor: "#FFFFFF",   textstrokecolor: "#6a25c9",    win_occurrence:2},
+                                                {prize: 0,      type: "prize", background: "bg_1", textcolor: "#FFFFFF",   textstrokecolor: "#a20303",    win_occurrence:16},
+                                                {prize: 5,      type: "freespin", background: "bg_0", textcolor: "#a20303",   textstrokecolor: "#FFFFFF",    win_occurrence:16},
+                                                {prize: 10,     type: "prize", background: "bg_4", textcolor: "#FFFFFF",   textstrokecolor: "#018ab9",    win_occurrence:12},
+                                                {prize: 20,     type: "prize", background: "bg_5", textcolor: "#FFFFFF",   textstrokecolor: "#0b8a02",    win_occurrence:7},
+                                                {prize: 0,      type: "prize", background: "bg_1", textcolor: "#FFFFFF",   textstrokecolor: "#a20303",    win_occurrence:16},
+                                                {prize: 15,     type: "prize", background: "bg_6", textcolor: "#FFFFFF",   textstrokecolor: "#cf6906",    win_occurrence:10},
+                                                {prize: 0,      type: "prize", background: "bg_1", textcolor: "#FFFFFF",   textstrokecolor: "#a20303",    win_occurrence:16}
+                                                /////////ADD HERE MORE SLOT IF YOU WANT
+                                            ],                                            
+                                            total_money_backgrounds_in_folder: 7,  ////SET HERE THE EXACT NUMBER OF BACKGROUND IMAGES IN GAME FOLDER IF YOU WANT ADD MORE DIFFERENT IMAGES
+                                            
+                                            
+                                            show_credits:true,                      //SET THIS VALUE TO FALSE IF YOU DON'T WANT TO SHOW CREDITS BUTTON
+                                            fullscreen:true,                        //SET THIS TO FALSE IF YOU DON'T WANT TO SHOW FULLSCREEN BUTTON
+                                            check_orientation:true,                 //SET TO FALSE IF YOU DON'T WANT TO SHOW ORIENTATION ALERT ON MOBILE DEVICES
+                                            
+                                            //////////////////////////////////////////////////////////////////////////////////////////
+                                            ad_show_counter: 5     //NUMBER OF SPIN BEFORE AD SHOWN
+                                            //
+                                            //// THIS FUNCTIONALITY IS ACTIVATED ONLY WITH CTL ARCADE PLUGIN.///////////////////////////
+                                            /////////////////// YOU CAN GET IT AT: /////////////////////////////////////////////////////////
+                                            // http://codecanyon.net/item/ctl-arcade-wordpress-plugin/13856421?s_phrase=&s_rank=27 ///////////
+                                            
+                                           });
+                                    });
+				</pre>
+		<hr>
+
+		<h3 id="cssFiles"><strong>E) CSS Files and Structure</strong> - <a href="#toc">top</a></h3>
+
+		<p>The game use two CSS files. The first one is a generic reset file. Many browser interpret the default behavior of html elements differently. By using a general reset CSS file, we can work round this. 
+		Keep in mind, that these values might be overridden somewhere else in the file.</p> 
+
+		<p>The second file contains all of the specific stylings for the canvas and some hack to be fully compatible with all most popular mobile devices</p>  
+
+		<hr>
+		
+		<h3 id="javascript"><strong>F) Source Code</strong> - <a href="#toc">top</a></h3>
+		
+		<p>This game contains:</p>
+		
+		<ol>
+			<li>jQuery</li>
+			<li>Our custom scripts</li>
+			<li>CreateJs plugin</li>
+		</ol>
+		  
+		<ol>
+			<li>jQuery is a Javascript library that greatly reduces the amount of code that you must write.</li>
+			<li>The game have the following js files:
+	
+			<ul>
+				<li>CMain: the main class called by the index file. <br>This file controls the sprite_lib.js file that manages the sprite loading, the loop game and initialize the canvas with the CreateJs library</li>
+				<li>screenfull: this file manages the fullscreen functionality</li>
+                                <li>ctl_utils: this file manages the canvas resize and its centering</li>
+				<li>howler.min: this class manages the sounds</li>
+                                <li>sprite_lib: this class loads all images declared in the main class</li>
+				<li>settings: general game settings</li>
+				<li>CLang: global string variables for language localization</li>
+				<li>CPreloader: simple text preloader to show resources loading progress</li>
+				<li>CMenu: simple menu with the play button</li>
+				<li>CGfxButton: this class create a standard button</li>
+				<li>CToggle: this class create a standard toggle button</li>
+				<li>CTextButton: this class create a standard text button</li>
+				<li>CGame: this class manages the game logic</li>
+				<li>CInterface: this class controls game GUI that contains text and buttons</li>
+				<li>CHelpPanel: the help panel that is shown before game starting</li>
+				<li>CFormatText: this class manages the texts on the wheel</li>
+				<li>CLeds: this class manages the led animation of the wheel</li>
+				<li>CWheel: this class manages the wheel and its animations</li>
+                                <li>CAreYouSurePanel: this class ensure the confirm to exit from game</li>
+                                <li>CCircularList: this class adds some help functionality</li>
+                                <li>CComplexFrame: this class builds the images of the wheel</li>
+                                <li>CCreditsPanel: this class shows the credits</li>
+                                <li>CLoadingPanel: this class shows the loading panel when the wheel's images are loading</li>
+                                <li>CReel: this class manages the wheel parts and its animations</li>
+                                <li>CAreYouSurePanel: this class manages the safety panel that ask if you are sure to exit</li>
+                                
+			</ul>
+
+			</li>
+			<li>CreateJs is a suite of modular libraries and tools which work together to enable rich interactive content on open web technologies via HTML5.
+			</li>
+		</ol>
+		
+		<p>Resuming, the complete game flow is the following: </p>
+		<ol>
+			<li>The index.html file calls the CMain.js file after ready event is called</li>
+			<li>The main class calls CPreloader.js to init preloader text and start sprite loading</li>
+			<li>When all sprites contained in "/sprites" and "/sounds" folder are loaded, the main class removes the preloader and calls the CMenu.js file that shows the main menu</li>
+			<li>If the user click the Play button in main menu, the CGame.js class is called and game starts</li>
+			<li>If the user click on the exit button in the down-right corner, the game returns to the menu screen</li>	
+		</ol>		
+		
+		<hr>
+		
+		<h3 id="game_function"><strong>G) Game functions</strong> - <a href="#toc">top</a></h3>
+			In this section will be explained all the most important functions used in <strong>CGame.js</strong> file. <br><br>
+		
+		<ul>
+			<li><strong>_init()</strong> <br>
+				This function attach on the canvas some game sprites like background (oBg), GUI and the wheel.
+			</li>
+			<li><strong>_initProbability()</strong> <br>
+				This function set the prize probability.
+			</li>
+			<li><strong>spinWheel</strong> <br>
+				This function is called when the spin button is clicked.
+			</li>
+			<li><strong>releaseWheel()</strong> <br>
+				This function is called when the wheel stops and the game must assign the prize.
+			</li>
+			<li><strong>update</strong> <br>
+				This function manages the main game loop.
+			</li>
+		</ul>
+		
+		<hr>
+		
+		<h3 id="change_graphics"><strong>H) Change Graphic</strong> - <a href="#toc">top</a></h3>
+		<p>
+			You can easily change all the game graphic, replacing all the file you need in the "/sprites" folder. Just respect file format (.png or .jpg) and size if you don't want to change any code line.<br>
+		</p>
+
+		<h3 id="disable_sound"><strong>I) Disable Sounds</strong> - <a href="#toc">top</a></h3>
+		<p>If you want to disable all the sounds for mobile devices, you have to change the following value in settings.js file:</p>
+			<pre class="brush: js">var DISABLE_SOUND_MOBILE = true;</pre><br>
+		
+                <h3 id="wheel_customization"><strong>J) Wheel Customization</strong> - <a href="#toc">top</a></h3>
+		<p>
+			<ul>
+			<li><strong>Add/Remove Slots:</strong> <br>
+				If you want to add or remove slots from the wheel, you can just simple add more rows in "money_wheel_settings" variable, localized in index.html file. Just follow the instruction below:<br>
+                                    <pre class="brush: js">
+                                            //MONEY_WHEEL_SETTINGS sets the values and probability of each prize in the wheel. Value*max_multiplier shouldn't exceed 9999999.
+                                            //      -prize: THE AMOUNT WIN BY THE PLAYER;
+                                            //      -type: POINT IF THE PRIZE IS A MULTI-FREESPINS OR A STANDARD PRIZE
+                                            //      -background: THE BACKGROUND IMAGE NAME IN sprites/money_prize_images FOLDER
+                                            //      -textcolor: THE COLOR OF THE PRIZE TEXT
+                                            //      -textcolorstroke: THE COLOR STROKE OF THE PRIZE TEXT
+                                            //      -win_occurrence: THE OCCURENCY WIN OF THAT PRIZE. THE RATIO IS CALCULATED BY THE FORMULA: (single win occurrence/sum of all occurrence). For instance, the 1000 dollars prize here, have occurrence 1/116 because the sum of all slices occurrences is 116.
+                                            money_wheel_settings: [
+                                                {prize: 1000,   type: "prize", background: "bg_0", textcolor: "#ff7800",   textstrokecolor: "#FFFFFF",    win_occurrence:1},    
+                                                {prize: 0,      type: "prize", background: "bg_1", textcolor: "#FFFFFF",   textstrokecolor: "#a20303",    win_occurrence:16},    
+                                                {prize: 30,     type: "prize", background: "bg_2", textcolor: "#FFFFFF",   textstrokecolor: "#c203e3",    win_occurrence:4},    
+                                                {prize: 50,     type: "prize", background: "bg_3", textcolor: "#FFFFFF",   textstrokecolor: "#6a25c9",    win_occurrence:2},
+                                                {prize: 0,      type: "prize", background: "bg_1", textcolor: "#FFFFFF",   textstrokecolor: "#a20303",    win_occurrence:16},
+                                                {prize: 5,      type: "freespin", background: "bg_0", textcolor: "#a20303",   textstrokecolor: "#FFFFFF",    win_occurrence:16},
+                                                {prize: 10,     type: "prize", background: "bg_4", textcolor: "#FFFFFF",   textstrokecolor: "#018ab9",    win_occurrence:12},
+                                                {prize: 20,     type: "prize", background: "bg_5", textcolor: "#FFFFFF",   textstrokecolor: "#0b8a02",    win_occurrence:7},
+                                                {prize: 0,      type: "prize", background: "bg_1", textcolor: "#FFFFFF",   textstrokecolor: "#a20303",    win_occurrence:16},
+                                                {prize: 15,     type: "prize", background: "bg_6", textcolor: "#FFFFFF",   textstrokecolor: "#cf6906",    win_occurrence:10},
+                                                {prize: 0,      type: "prize", background: "bg_1", textcolor: "#FFFFFF",   textstrokecolor: "#a20303",    win_occurrence:16}
+                                                /////////ADD HERE MORE SLOT IF YOU WANT
+                                            ],                                            
+                                    </pre>
+			</li>
+                            <br>
+			<li><strong>More Images:</strong> <br>
+				If you want to add more prize images, proceed in this way:
+
+                                <ol>
+                                        <li>Add the prize image in sprites/item_prize_images<br>
+                                <strong>!!!RESPECT THE SPRITES SIZE OF 220X220 AND THE FILE NAME SEQUENCE "image_x" where X stays for the next number in ascending order!!!</strong></li>
+                                        <li>Update the total number of images in the variable:
+                                "total_images_backgrounds_in_folder"
+                                in index.html file</li>
+                                </ol>
+			</li>
+		</ul>
+                    
+                    <br>
+		</p>
+                        
+		<br><br>
+		
+		<h3 id="wp"><strong>K) Wordpress Plugin</strong> - <a href="#toc">top</a></h3>
+		<p><a href="http://codecanyon.net/item/ctl-arcade-wordpress-plugin/13856421?ref=codethislab">CTL Arcade</a> will allow you to add a real arcade on your worpress website, in this way your users will be more involved and will stay connected longer.<br><br>
+			It's possible to add Ads banner at the beginning of each game and at the end of each level. This will give you a new tool to increase your revenues.<br><br>
+			Your own users will promote your website sharing their scores on the main Social Networks, with no extra costs for you.<br><br>
+			You'll get by default the score-sharing on Twitter. To add Facebook just follow the guideline below.<br><br>
+			3 widgets can be added in your pages through a shortcode.<br>
+			<ul>
+				<li><strong>Game iframe</strong></li>
+				<li><strong>Rate the Game</strong></li>
+				<li><strong>Leaderboard</strong></li>
+			</ul>
+			Minimum Requirements:<br><br>
+			<ul>
+				<li><strong>PHP 4.3</strong></li>
+				<li><strong>WordPress 4.3.1</strong></li>
+				<li><strong>HTML5</strong></li>
+				<li><strong>Canvas</strong></li>
+				<li><strong>Javascript / jQuery</strong></li>
+			</ul>
+			
+			<strong>This plugin is designed to work only with games built by Code This Lab.</strong>
+			<br><br>
+			You can find it <a href="http://codecanyon.net/item/ctl-arcade-wordpress-plugin/13856421?ref=codethislab">here!</a> 
+			
+		</p>
+		<a href="http://codecanyon.net/item/ctl-arcade-wordpress-plugin/13856421?ref=codethislab">
+			<img src="assets/images/ctl_arcade.jpg" alt="ctl arcade" />
+		</a>
+		
+		<br><br>
+		
+		<p>Once again, thank you so much for purchasing this game. Feel free to contact us if you have any questions or issue relating to this game. No guarantees, but we'll do our best to assist.</p> 
+		
+		<p class="append-bottom alt large"><a href="http://www.codethislab.com" target="_blank"><strong>CODE THIS LAB S.R.L.</strong></a></p>
+		<p><a href="#toc">Go To Table of Contents</a></p>
+		
+		<hr class="space">
+	</div>
+	<!-- end div .container -->
+
+	<!-- Finally, to actually run the highlighter, you need to include this JS on your page -->
+	<script type="text/javascript">
+		 SyntaxHighlighter.all()
+	</script>
+</body>
+</html>

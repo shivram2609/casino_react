@@ -1,0 +1,161 @@
+.balancemodal .modal-content{
+    background-color: #000;
+}
+.balancemodal .modal-header h5.modal-title {
+    color: #fff;
+}
+.balancemodal .modal-header .btn-close {
+    --bs-btn-close-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23000'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e");
+    opacity: 1;
+    background-color: #fff;
+    border-radius: 50%;
+}
+.balancemodal .nav-tabs .nav-item.show .nav-link, .nav-tabs .nav-link.active {
+    color: #ffffff;
+    background-color: #cc2929;
+    border-color: #cc2929;
+}
+.cashamoutshow p {
+  margin: 14px 0 0 0;
+  padding: 6px 0 6px 12px;
+  border: 1px solid #c52a2d;
+  width: 40%;
+  border-radius: 12px;
+  font-size: 20px;
+  color: #ffffff;
+}
+.balancemodal .nav-tabs .nav-link {
+    color: #fff;
+}
+.balancemodal .form-control {
+    border: 1px solid #cc2929;
+    background-color: #000;
+    color: #fff;
+    border-radius: 17px;
+}
+.balancemodal .form-group label{
+    color: #fff;
+    padding-bottom: 5px;
+}
+.depositform .form-group {
+  margin-bottom: 10px;
+}
+.namecombine {
+  display: flex;
+  gap: 10px;
+}
+.PhoneInputCountry .PhoneInputCountrySelect:disabled {
+  background-color: transparent;
+  color: transparent;
+}
+.balancemodal .form-control::placeholder {
+    color: #fff;
+    font-size: 13px;
+  }
+  .balancemodal .form-group .btn-success {
+    background-color: #000;
+    background: linear-gradient(#cc2929 0%, #a61919 100%);
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    border: 0;
+}
+  /* Modal Backdrop */
+.import-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0; /* Initially hidden */
+    visibility: hidden;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+  }
+  
+  /* Modal Content */
+  .modal-dialog {
+    border-radius: 8px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    transform: scale(0.95);
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+  }
+  
+  /* Show Modal (Fade-in) */
+  .import-modal.show {
+    opacity: 1;
+    visibility: visible;
+  }
+  .depositform .form-group .css-13cymwt-control, .depositform .form-group .css-t3ipsp-control {
+    background-color: hsl(0deg 0% 0% / 0%);
+    border-color: #cc2929;
+    border-radius: 12px;
+}
+.depositform .form-group .css-1nmdiq5-menu {
+  background-color: hsl(0deg 0% 0%);
+  color: #fff;
+}
+
+.depositform .form-group .css-tr4s17-option {
+  background-color: #a61919;
+}
+.depositform .form-group .css-d7l1ni-option {
+  background-color: #000000;
+}
+.depositform .form-group .css-t3ipsp-control {
+  border-color: #a61919;
+  box-shadow: 0 0 0 1px #a61919;
+}
+  .import-modal.show .modal-dialog {
+    transform: scale(1);
+  }
+  .depositform .form-group .css-1dimb5e-singleValue {
+    color: hsl(0deg 0% 100%);
+}
+  /* Hide Modal (Fade-out) */
+  .import-modal:not(.show) {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .PhoneInput .PhoneInputInput {
+    border: 1px solid #cc2929;
+    background-color: #0000;
+    padding: 8px 0 8px 10px;
+    border-radius: 12px;
+    color: #fff;
+}
+.PhoneInput .PhoneInputCountry {
+  border: 1px solid #cc2929;
+  padding: 8px 8px 8px 10px;
+  border-radius: 12px;
+}
+/* @media screen and (max-width: 991px) {
+  .namecombine {
+    display: unset;
+    flex-wrap: wrap;
+    gap: 0px;
+  }
+} */
+  
+.spinner-border {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  vertical-align: text-bottom;
+  border: 0.15em solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spinner-border 0.75s linear infinite;
+}
+
+@keyframes spinner-border {
+  to {
+      transform: rotate(360deg);
+  }
+}
+

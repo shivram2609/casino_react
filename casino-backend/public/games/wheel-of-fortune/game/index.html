@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>WHEEL OF FORTUNE</title>
+    <link rel="stylesheet" href="css/reset.css" type="text/css">
+    <link rel="stylesheet" href="css/main.css" type="text/css">
+    <link rel="stylesheet" href="css/orientation_utils.css" type="text/css">
+    <link rel="stylesheet" href="css/ios_fullscreen.css" type="text/css">
+    <link rel='shortcut icon' type='image/x-icon' href='./favicon.ico' />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, user-scalable=no, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, minimal-ui" />
+    <meta name="msapplication-tap-highlight" content="no" />
+
+    <script type="text/javascript" src="js/jquery-3.2.1.min.js"></script>
+    <script type="text/javascript" src="js/createjs.min.js"></script>
+    <script type="text/javascript" src="js/screenfull.js"></script>
+    <script type="text/javascript" src="js/howler.min.js"></script>
+    <script type="text/javascript" src="js/ios_fullscreen.js"></script>
+    <script type="text/javascript" src="js/platform.js"></script>
+    <script type="text/javascript" src="js/ctl_utils.js"></script>
+    <script type="text/javascript" src="js/sprite_lib.js"></script>
+    <script type="text/javascript" src="js/settings.js"></script>
+    <script type="text/javascript" src="js/CLang.min.js"></script>
+    <script type="text/javascript" src="js/CPreloader.js"></script>
+    <script type="text/javascript" src="js/CMain.js"></script>
+    <script type="text/javascript" src="js/CTextButton.js"></script>
+    <script type="text/javascript" src="js/CToggle.js"></script>
+    <script type="text/javascript" src="js/CGfxButton.js"></script>
+    <script type="text/javascript" src="js/CMenu.js"></script>
+    <script type="text/javascript" src="js/CGame.js"></script>
+    <script type="text/javascript" src="js/CVector2.js"></script>
+    <script type="text/javascript" src="js/CFormatText.js"></script>
+    <script type="text/javascript" src="js/CInterface.js"></script>
+    <script type="text/javascript" src="js/CHelpPanel.js"></script>
+    <script type="text/javascript" src="js/CEndPanel.js"></script>
+    <script type="text/javascript" src="js/CWheel.js"></script>
+    <script type="text/javascript" src="js/CLeds.js"></script>
+    <script type="text/javascript" src="js/CCreditsPanel.js"></script>
+    <script type="text/javascript" src="js/CCTLText.js"></script>
+
+</head>
+
+<body ondragstart="return false;" ondrop="return false;">
+    <div style="position: fixed; background-color: transparent; top: 0px; left: 0px; width: 100%; height: 100%"></div>
+    <script type="module">
+        import { getQueryParam, fetchUserDetails, updateBalance, logActivity, getUrls,updateBankCash, updateJackpot } from '../../js/game_common.js';
+
+        $(document).ready(function () {
+
+            // let frontendUrl = '';
+            // fetch('/api/config')
+            // .then(response => response.json())
+            // .then(config => {
+            //     frontendUrl = config.frontendUrl; // Assign the value to the global variable
+            //     // console.log('Frontend URL:', config.frontendUrl);
+            // });
+
+            (async function () {
+                let frontendUrl = '';
+                let urls = await getUrls();
+                frontendUrl = urls.frontendUrl;
+                const token = getQueryParam("token");
+                var gameName = new URLSearchParams(window.location.search);
+                gameName = gameName.get('gamename');
+
+                if (!token) {
+                    alert("Authentication token missing. Please login again.");
+                    return;
+                }
+
+                let user = null;
+                let balance = 0;
+                let betAmount = 0;
+                let bank_cash = 0;
+
+                // Fetch user details and update balance
+                user = await fetchUserDetails(token);
+                if (user) {
+                    balance = user.balance ? parseFloat(user.balance) : 0;
+                    bank_cash = user.bank_cash ? parseFloat(user.bank_cash) : 0;
+                    initializeGame(balance,bank_cash);
+                }
+
+                // Function to initialize the game with dynamic balance
+                function initializeGame(userBalance,bank_cash) {
+                    var oMain = new CMain({
+                        start_credit: userBalance, //Starting credits value
+                        start_bet: 1,     //Base starting bet. Will increment with multiplier in game
+                        bet_offset: 1,    //Bet Offset
+                        max_bet: 100,      //Max multiplier value
+
+                        bank_cash: bank_cash,  //Starting credits owned by the bank. When a player win, founds will be subtract from here. When a player lose or bet, founds will be added here. If 0 players always lose.
+                        //wheel_settings sets the values and probability of each prize in the wheel ([prize, win occurence percentage]). Value*max_bet can't exceed 9999999.
+                        //PAY ATTENTION: the total sum of win occurences must be 100! 
+                        //prize=0 or less, is considered as "lose". So Leds will play a lose animation.
+                        
+                        wheel_settings: [
+                            { prize: 1, win_occurence: 7 }, { prize: 2, win_occurence: 6 }, { prize: 4, win_occurence: 5 }, { prize: 8, win_occurence: 4 }, { prize: 0, win_occurence: 7 },
+                            { prize: 3, win_occurence: 6 }, { prize: 6, win_occurence: 4 }, { prize: 12, win_occurence: 3 }, { prize: 20, win_occurence: 2 }, { prize: 0, win_occurence: 7 },
+                            { prize: 5, win_occurence: 5 }, { prize: 2, win_occurence: 5 }, { prize: 3, win_occurence: 6 }, { prize: 1, win_occurence: 7 }, { prize: 0, win_occurence: 7 },
+                            { prize: 8, win_occurence: 3 }, { prize: 6, win_occurence: 3 }, { prize: 5, win_occurence: 5 }, { prize: 100, win_occurence: 1 }, { prize: 0, win_occurence: 7 }
+                        ],
+
+                        // wheel_settings: [
+                        //     { prize: 10, win_occurence: 7 }, { prize: 30, win_occurence: 6 }, { prize: 60, win_occurence: 6 }, { prize: 90, win_occurence: 6 }, { prize: 0, win_occurence: 5 },
+                        //     { prize: 20, win_occurence: 6 }, { prize: 60, win_occurence: 5 }, { prize: 120, win_occurence: 4 }, { prize: 200, win_occurence: 3 }, { prize: 0, win_occurence: 5 },
+                        //     { prize: 40, win_occurence: 5 }, { prize: 30, win_occurence: 5 }, { prize: 20, win_occurence: 6 }, { prize: 10, win_occurence: 7 }, { prize: 0, win_occurence: 5 },
+                        //     { prize: 80, win_occurence: 4 }, { prize: 60, win_occurence: 4 }, { prize: 40, win_occurence: 5 }, { prize: 1000, win_occurence: 1 }, { prize: 0, win_occurence: 5 }
+                        // ],
+
+                        anim_idle_change_frequency: 10000,  //Duration (in ms) of current led idle animation, before it change with another.
+                        led_anim_idle1_timespeed: 2000,     //Time speed (in ms) of led animation idle 1. Less is faster.
+                        led_anim_idle2_timespeed: 100,      //Time speed (in ms) of led animation idle 2. Less is faster.
+                        led_anim_idle3_timespeed: 150,      //Time speed (in ms) of led animation idle 3. Less is faster.
+
+                        led_anim_spin_timespeed: 50,        //Time speed (in ms) of led animation spin. Less is faster.
+
+                        led_anim_win_duration: 5000,        //Duration (in ms) of current led win animation, before it change with the idle.
+                        led_anim_win1_timespeed: 300,       //Time speed (in ms) of led animation win 1. Less is faster.
+                        led_anim_win2_timespeed: 50,        //Time speed (in ms) of led animation win 2. Less is faster.
+
+                        led_anim_lose_duration: 5000,        //Duration (in ms) of led lose animation, before it change with the idle.
+
+                        show_credits:false,                   //SET THIS VALUE TO FALSE IF YOU DON'T WANT TO SHOW CREDITS BUTTON
+                        fullscreen: true,                     //SET THIS TO FALSE IF YOU DON'T WANT TO SHOW FULLSCREEN BUTTON
+                        check_orientation: false,              //SET TO FALSE IF YOU DON'T WANT TO SHOW ORIENTATION ALERT ON MOBILE DEVICES
+
+                        //////////////////////////////////////////////////////////////////////////////////////////
+                        ad_show_counter: 5     //NUMBER OF SPIN BEFORE AD SHOWN
+                        //
+                        //// THIS FUNCTIONALITY IS ACTIVATED ONLY WITH CTL ARCADE PLUGIN.///////////////////////////
+                        /////////////////// YOU CAN GET IT AT: /////////////////////////////////////////////////////////
+                        // http://codecanyon.net/item/ctl-arcade-wordpress-plugin/13856421?s_phrase=&s_rank=27 ///////////
+
+                    });
+
+
+                    $(oMain).on("start_session", function (evt) {
+                        if (getParamValue('ctl-arcade') === "true") {
+                            parent.__ctlArcadeStartSession();
+                        }
+                        //...ADD YOUR CODE HERE EVENTUALLY
+                    });
+
+                    $(oMain).on("end_session", function (evt) {
+                        console.log("end_session");
+                        window.top.location.href = frontendUrl + "/"
+                        if (getParamValue('ctl-arcade') === "true") {
+                            parent.__ctlArcadeEndSession();
+                        }
+                        //...ADD YOUR CODE HERE EVENTUALLY
+                    });
+
+                    // Handle bet placement
+                    $(oMain).on("bet_placed", async function (evt, placedBet,iMoney,iBankCash) {
+                        // if (balance < placedBet) {
+                        //     alert("Insufficient balance!");
+                        //     return;
+                        // }
+                        betAmount = placedBet;
+                        balance = await updateBalance(user.id, iMoney, token); // Deduct bet amount
+                        bank_cash= await updateBankCash(iBankCash,token);
+                        await updateJackpot({
+                            mega: parseFloat((betAmount * 0.05).toFixed(2)),
+                            major: parseFloat((betAmount * 0.03).toFixed(2)),
+                            minor: parseFloat((betAmount * 0.02).toFixed(2)),
+                        }, token);
+                    });
+                    // $(oMain).on("win_lose", async function (evt, iCurWin, iCurBet, iMoney, iBankCash) {
+                    //         let winAmount = iCurWin;
+                    //         console.log(iMoney,"bet");
+                    //         balance = await updateBalance(user.id, -iCurBet, token); // Deduct bet amount
+                    //         let result = (winAmount > betAmount) ? "win" : (winAmount === betAmount) ? "even" : "lose"; // ✅ Determine result
+                    //         // console.log(bank_cash,"bank cash in win lose function",winAmount,"win",iCurBet,"bet",iBankCash,"ibank cash")
+                    //         let isWin = winAmount > 0;
+                    //         // if (isWin) {
+                                
+                    //         let finalBankCash = iBankCash; // ✅ Deduct only if the user wins
+                    //         console.log("User won! Updating balance...",finalBankCash);
+
+                    //         // ✅ Update user balance with winnings
+                    //         balance = await updateBalance(user.id, iMoney, token);
+
+                    //         // ✅ Update bank cash only if winAmount > 0
+                    //         bank_cash = await updateBankCash(finalBankCash, token);
+
+                    //         console.log(`Updated Bank Cash: ${bank_cash}, Updated User Balance: ${balance}`);
+                    //         // } else {
+                    //         //     console.log("User lost, no changes to bank cash.");
+                    //         // }
+                    //         await logActivity(user.id, iCurBet, winAmount, gameName, result, token); // ✅ Log win/loss result
+                    //         // handleWinLose(iCurWin, iCurBet, iMultiply, iBankCash);
+                    //     });
+                    
+                    $(oMain).on("save_score", async function (evt, iCurWin, iCurBet, iMoney, iBankCash) {
+                        let winAmount = iCurWin;
+                        console.log("sffsfsfssfsfsfs score")
+                        balance = await updateBalance(user.id, iMoney, token);
+                        let finalBankCash = iBankCash; // ✅ Deduct only if the user wins
+                        // ✅ Update bank cash only if winAmount > 0
+                        bank_cash = await updateBankCash(finalBankCash, token);
+                        let result = (winAmount > betAmount) ? "win" : (winAmount === betAmount) ? "even" : "lose"; // ✅ Determine result
+                        // console.log(bank_cash,"bank cash in win lose function",winAmount,"win",iCurBet,"bet",iBankCash,"ibank cash")
+                        let isWin = winAmount > 0;
+                        // if (isWin) {
+                            
+                        console.log("User won! Updating balance...",finalBankCash);
+
+                        // ✅ Update user balance with winnings
+                        // balance = await updateBalance(user.id, iMoney, token);
+                        console.log(`Updated Bank Cash: ${bank_cash}, Updated User Balance: ${balance}`);
+                        // } else {
+                        //     console.log("User lost, no changes to bank cash.");
+                        // }
+                        await logActivity(user.id, iCurBet, winAmount, gameName, result, token); // ✅ Log win/loss result
+
+                        if (getParamValue('ctl-arcade') === "true") {
+                            console.log("ctl-arcade");
+                            parent.__ctlArcadeSaveScore({ score: iScore, mode: szMode });
+                        }
+                        //...ADD YOUR CODE HERE EVENTUALLY
+                    });
+
+                    $(oMain).on("show_interlevel_ad", function (evt) {
+                        if (getParamValue('ctl-arcade') === "true") {
+                            parent.__ctlArcadeShowInterlevelAD();
+                        }
+                        //...ADD YOUR CODE HERE EVENTUALLY
+                    });
+
+                    $(oMain).on("share_event", function (evt, iScore) {
+                        if (getParamValue('ctl-arcade') === "true") {
+                            parent.__ctlArcadeShareEvent({
+                                img: TEXT_SHARE_IMAGE,
+                                title: TEXT_SHARE_TITLE,
+                                msg: TEXT_SHARE_MSG1 + iScore + TEXT_SHARE_MSG2,
+                                msg_share: TEXT_SHARE_SHARE1 + iScore + TEXT_SHARE_SHARE1
+                            });
+                        }
+                    });
+
+                    if (isIOS()) {
+                        setTimeout(function () { sizeHandler(); }, 200);
+                    } else {
+                        sizeHandler();
+                    }
+                }
+            })();
+        });
+
+    </script>
+
+    <div class="check-fonts">
+        <p class="check-font-1">test 1</p>
+    </div>
+
+
+    <canvas id="canvas" class='ani_hack' width="1920" height="1080"> </canvas>
+    <div data-orientation="landscape" class="orientation-msg-container">
+        <p class="orientation-msg-text">Please rotate your device</p>
+    </div>
+    <div id="block_game"
+        style="position: fixed; background-color: transparent; top: 0px; left: 0px; width: 100%; height: 100%; display:none">
+    </div>
+</body>
+
+</html>

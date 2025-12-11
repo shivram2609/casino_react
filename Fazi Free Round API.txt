@@ -1,0 +1,75 @@
+Fazi API
+
+I am sending you all the information for the staging environment of our promotion system:
+
+Staging GameStore
+The initial version of the code for promotions can be accessed at:
+https://gameserver-store-dev-15.fazi.rs
+
+API Endpoints
+Create a promotion:
+https://gameserver-store-dev-15.fazi.rs/api/V2/promotions
+Cancel a promotion:
+https://gameserver-store-dev-15.fazi.rs/api/promotions/cancel
+
+Integration Details
+IntegrationType: 152
+CasinoId: stgbetstream
+Currency: EUR
+
+Authentication
+ApiKey:
+eyJhbGciOiJodHRwOi8vd3d3LnczLm9yZy8yMDAxLzA0L3htbGRzaWctbW9yZSNobWFjLXNoYTI1NiIsInR5cCI6IkpXVCJ9.eyJJbnRlZ3JhdGlvblR5cGUiOiJBWE5TcG9ydHMiLCJDYXNpbm9JZCI6InN0Z2JldHN0cmVhbSIsIkN1cnJlbmN5IjoiRVVSIiwiVXNlcm5hbWUiOiJBWE5TcG9ydHMtc3RnYmV0c3RyZWFtLUVVUiIsImlhdCI6MTc1MzM1NjA2NH0.LI8PsbPLWScjE4Q06U3MlGG6h12L2e1X0HBpohnbhHw
+HmacSecret:
+https://eu.onetimesecret.com/secret/3bat1h08vhcr2wf6ldim0nlntbthoc2
+(HMAC secret:  for cryptographic hash functions that you can use to generate the X-Api-Signature.)
+
+Example Request
+Below is an example payload for creating a promotion:
+{
+ "IntegrationType": 152,
+ "CasinoId": "stgbetstream",
+ "Currency": "EUR",
+ "ValidFrom": "2025-08-11T11:30:00+0100",
+ "ValidTo": "2025-08-25T11:30:00+0100",
+ "FreeRoundsCount": 12,
+ "Games": ["BonusEpicCrown"],
+ "ExternalPlayerIds": ["your-player-GUID"],
+ "BetSelection": "UseBetValue",
+ "BetValue": 0.8
+}
+
+Supported Games for Promotions
+Currently, we have implemented the frontend for promotions only for the BonusEpicCrown
+
+Please ensure to use this game and the specified BetValues when testing promotions, you can retreive valid bets by using endpoint https://gameserver-store-dev-15.fazi.rs/api/promotions/potential-bets (POST):
+Header: X-Api-Key
+
+Body example:
+{
+    "GameNames": ["BonusEpicCrown"],
+    "Currency": "EUR"
+}
+
+Response:
+{
+    "PotentialTotalBets": [
+        0.2,
+        0.3,
+        0.5,
+        0.8,
+        1.0,
+        1.5,
+        2.5,
+        50.0,
+        100.0,
+        1000.0,
+        60000.0,
+        3000000000.0,
+        10000000000.0,
+        20000000000.0,
+        30000000000.0,
+        40000000000.0,
+        500000000000.0
+    ]
+}

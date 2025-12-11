@@ -1,0 +1,543 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Fazi Platform Web Api",
+    "description": "## General information\r\n\r\nThis document describes the way to integrate Seamless Wallet functionality between Fazi Platform system and 3rd party Remote Game Server (RGS). Seamless integration means that player funds always reside on platform's side. The Platform side service is hosted as REST web services and has to be called through POST HTTP requests. The body of the HTTP request and response is in JSON format. To ensure secure communication between the Platform system and RGS all communications must be done over an HTTPS connection.\r\n\r\nIn order to setup integration between Platform and RGS system RGS has to provide:  \r\n\r\n\t\t•\tIPv4 address of the RGS \r\n\t\r\n\t\t•\tURL of the Game Launcher for each game and list of required parameters \r\n\t\t\r\n\t\t•\tURL for the Game history checking \r\n\t\r\n\t\t•\tCredentials for Backoffice web app access \r\n\r\nPlatform has to provide:\r\n\t\t\r\n\t\t•\tGame provider key parameter used in communication between Platform system and RGS \r\n\t   \r\n\t\t•\tAPI endpoint URL \r\n\t\t\r\n\t\t•\tIPv4 address of the Platform servers \r\n\r\nEvery API response from Platform service returns object in response body as well as HTTP Status code. If method has executed correctly, HTTP status 200: OK is returned.  \r\n\r\nThe returned JSON object consists of 3 main fields:  \r\n\t\t\r\n\t\t•\tresult - Type of object. Result of method executed or null, if method returns void \r\n\t   \r\n\t\t•\tmessage - Type of string. Error message with message,   if there is an exception in coded \r\n\t   \r\n\t\t•\tresponseCode - Type of int. Presents error code, number different then 200 if error occurred \r\n\r\nError response codes and messages: \r\n\r\n\t\t200 - Success \r\n\r\n\t\t1001 - BadParameters \r\n\r\n\t\t2001 - NonExistingUserName \r\n\r\n\t\t3002 - NotValidUserName \r\n\r\n\t\t3003 - NotValidEmail \r\n\r\n\t\t3006 - UserNameExists \r\n\r\n\t\t3007 - EmailExists \r\n\r\n\t\t3008 - AccountNotExists \r\n\r\n\t\t6004 - TokenExpired \r\n\r\n\t\t7000 - TransactionExists \r\n\r\n\t\t7001 - BetDoesNotExist \r\n\r\n\t\t7002 - BetAlreadyCanceled\r\n \t\t\r\n\t\t7003 - InsufficientFunds\r\n\r\n\t\t9999 - GeneralError \r\n\r\n### Example of response - balance method:  \r\n{  \"result\" : {    \"balance\" : 23000,    \"currency\" : \"eur\" },  \"message\" : \"Success\",  \"responseCode\" : 200} \r\n\r\n### Note: sending credit from the RGS to the platform (as well as in the reverse direction) is performed in the format of a cent (that is a hundredth part of the specified currency). For example, 23 EUR will be sent as 2300.  \r\n___________________________________________________________________________________________________________  \r\n\r\n## Fazi RGS settings\r\n\r\n### Timeout interval \r\nIt means the time interval in which to wait for the response of the platform when the request was sent. On RGS it is set to 5 seconds by default. This interval is configurable and is set in agreement with the platform. \r\n\r\n### Cancel bet mechanism \r\nIf the bet request fails, a refund request is sent to cancel that bet. Currently, bet cancellation is only performed if a timeout occurs while waiting for the platform's response (HTTP status code is 0). Other conditions, i.e. sending a refund request in case of other error codes, can be agreed with the platform. \r\nThe mechanism works by sending a refund request every 5 seconds until the platform returns a positive response (HTTP status code OK and response code 200) or in case the platform returns one of the following error codes:  \r\n\r\n7001 (BetDoesNotExists) - Bet does not exists, 7002 (BetAlreadyCanceled) - Bet is already canceled, 7000 (TransactionExists) - Transaction already exists\r\n\r\n### Retry win mechanism  \r\nThe retry mechanism consists in resending the win request in case the HTTP status code is different from OK or the response code is different from 200. Resending is also possible in some other case in agreement with the platform. \r\nTherefore, an unsuccessful win request is placed on the internal RGS retry mechanism and it is sent again until the platform returns a positive answer, i.e. response code 200 or in case of error code 7000 (TransactionExists). When win request is placed on the retry mechanism, after 20 seconds first resending of the request will be performed. all subsequent attempts are defined by the following table: \r\n\r\n\r\n<table border=1 style=\"text-align:center\">\r\n    <tr>\r\n        <th>resending sequence number</th>\r\n        <th>the time period after the previous attempt</th>\r\n    </tr>\r\n    <tr>\r\n        <td>1</td>\r\n        <td>20 seconds</td>\r\n    </tr>\r\n    <tr>\r\n        <td>2</td>\r\n        <td>50 seconds</td>\r\n    </tr> <tr>\r\n        <td>3</td>\r\n        <td>60 seconds</td>\r\n    </tr>\r\n    <tr>\r\n        <td>4</td>\r\n        <td>5 minutes</td>\r\n    </tr>\r\n    <tr>\r\n        <td>5</td>\r\n        <td>10 minutes</td>\r\n    </tr>\r\n</table> \r\n\r\n\r\nAfter the last attempt, it is not possible to process the win again and it needs to be processed manually by the platform.\r\n\r\n### Game launch\r\n\r\nThe player starts by selecting a game on the Platform's website. The Platform will generate a session token, get required player's data and generate game launch URL. Unique session token is generated each time player opens specific game. This token is used when redirecting player’s browser to RGS system. The player is then redirected to the game launch URL with parameters like in examples below.\r\n\r\n#### https://[Launch URL]/Home/IntegrationGameLaunchCcy?token=[xxx]&integrationPlayerID=[xxx]&integrationType=[xxx]&moneyType=[xxx]&gameName=Pyramid&platform=mobile&lobbyUrl=[xxx]&languageCode=[xxx]&currency=[xxx]&roomID=[xxx]\r\n\r\n\r\n<table border=1 style=\"text-align:center\">\r\n    <tr>\r\n        <th>parameter name</th>\r\n        <th>type</th>\r\n        <th>is required parameter</th>\r\n        <th>description</th>\r\n    </tr>\r\n    <tr>\r\n        <td>moneyType</td>\r\n        <td>int</td>\r\n        <td>yes</td>\r\n        <td>0 if player chooses to play for free and 1 if player plays for real money</td>\r\n    </tr>\r\n    <tr>\r\n        <td>token</td>\r\n        <td>string</td>\r\n        <td>yes if player plays for real money</td>\r\n        <td>The session key generated on the gaming platform system to ensure security and authentication</td>\r\n    </tr>\r\n    <tr>\r\n        <td>gameName</td>\r\n        <td>string</td>\r\n        <td>yes</td>\r\n        <td>A unique identifier for the game that the player is playing</td>\r\n    </tr>\r\n    <tr>\r\n        <td>currency</td>\r\n        <td>string</td>\r\n        <td>yes</td>\r\n        <td>Currency ISO code</td>\r\n    </tr>\r\n    <tr>\r\n        <td>integrationPlayerID</td>\r\n        <td>string</td>\r\n        <td>yes if player plays for real money</td>\r\n        <td>Unique Identifier for the player in the gaming platform system</td>\r\n    </tr>\r\n    <tr>\r\n        <td>countryCode</td>\r\n        <td>string</td>\r\n        <td>no</td>\r\n        <td>Country ISO code of the player</td>\r\n    </tr>\r\n    <tr>\r\n        <td>languageCode</td>\r\n        <td>string</td>\r\n        <td>no</td>\r\n        <td>Language ISO code the player</td>\r\n    </tr>\r\n    <tr>\r\n        <td>lobbyUrl</td>\r\n        <td>string</td>\r\n        <td>no</td>\r\n        <td>When player exits from game he could be redirected to this URL if Platform system provides it (games lobby URL or any other provided)</td>\r\n    </tr>\r\n    <tr>\r\n        <td>platform</td>\r\n        <td>string</td>\r\n        <td>no</td>\r\n        <td>\"desktop\" or \"mobile\", it depends where game is launched</td>\r\n    </tr>\r\n    <tr>\r\n        <td>integrationType</td>\r\n        <td>int</td>\r\n        <td>yes if player plays for real money</td>\r\n        <td>unique identifier for integration, provided by RGS team</td>\r\n    </tr>\r\n    <tr>\r\n        <td>roomID</td>\r\n        <td>string</td>\r\n        <td>no</td>\r\n        <td>casino identifier</td>\r\n    </tr>\r\n</table>\r\n\r\n",
+    "version": "1.1"
+  },
+  "paths": {
+    "/api/integration/authenticate": {
+      "post": {
+        "tags": [
+          "WalletApi"
+        ],
+        "summary": "",
+        "description": "Once player loads game request from RGS needs to be sent to the Platform Service in order to validate token of the player. One of the response parameters is new token that has to be used in all further requests during game play.",
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FaziPlatform.AuthenticateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FaziPlatform.AuthenticateResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/integration/balance": {
+      "post": {
+        "tags": [
+          "WalletApi"
+        ],
+        "summary": "",
+        "description": "Get current player balance available in the casino Platform.",
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FaziPlatform.BalanceRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FaziPlatform.BalanceResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/integration/bet": {
+      "post": {
+        "tags": [
+          "WalletApi"
+        ],
+        "summary": "",
+        "description": "This call is used for placing a bet on specific game round. The call checks the player balance and makes a bet transaction for the specific game of the game provider in the casino Platform.",
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FaziPlatform.BetRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FaziPlatform.BetOrWinResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/integration/refund": {
+      "post": {
+        "tags": [
+          "WalletApi"
+        ],
+        "summary": "",
+        "description": "If a Bet call fails a refund should be sent with the transaction Id of the Bet call. Refund should be resent until status success is returned.",
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FaziPlatform.RefundRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FaziPlatform.BalanceResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/integration/win": {
+      "post": {
+        "tags": [
+          "WalletApi"
+        ],
+        "summary": "",
+        "description": "The win transaction is closing the placed bet in the game. It can be a real win or a win with amount 0 which is used to close the game hand / bet as lost. One game round can have one bet and multiple win transactions. Win should be resent until status success is returned.   In case of free spins awarded in game there are two options:  1. free spins round is considered as new round so roundId is different then roundId from round where player was awarded with free spins. Bet transaction should be sent with amount 0 and win transaction should be sent with amount accumulated from all free spins.  2. round where player was awarded with free spins and free spins round is considered as same. Bet transaction should be sent with amount from that round when user won free spins, first win transaction should be sent with win type \\\"Regular\\\" and win amount from round when user won free spins and second win transaction should be sent with win type \\\"Freespins\\\" and amount accumulated from all free spins.",
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FaziPlatform.WinRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FaziPlatform.BetOrWinResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "FaziPlatform.AuthenticateRequest": {
+        "required": [
+          "gameCode",
+          "gameProviderKey",
+          "token"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "One time session token unique for player, used only for authentication"
+          },
+          "userId": {
+            "type": "string",
+            "description": "Player Id unique in system",
+            "nullable": true
+          },
+          "gameCode": {
+            "type": "string",
+            "description": "Game code or name unique for game"
+          },
+          "gameProviderKey": {
+            "type": "string",
+            "description": "Parameter provided by Platform unique for every RGS. API key generated to ensure security"
+          },
+          "languageCode": {
+            "type": "string",
+            "description": "Three letter ISO language code",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": ""
+      },
+      "FaziPlatform.AuthenticateResponseResult": {
+        "type": "object",
+        "properties": {
+          "currency": {
+            "type": "string",
+            "description": "ISO currency code",
+            "nullable": true
+          },
+          "totalBalance": {
+            "type": "integer",
+            "description": "Player’s balance in specified currency",
+            "format": "int64",
+            "nullable": true
+          },
+          "userName": {
+            "type": "string",
+            "description": "Player’s user name",
+            "nullable": true
+          },
+          "gender": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "country": {
+            "type": "string",
+            "description": "Player’s country",
+            "nullable": true
+          },
+          "userId": {
+            "type": "string",
+            "description": "Gets or Sets UserId",
+            "nullable": true
+          },
+          "token": {
+            "type": "string",
+            "description": "New session token, used in every next request.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Result of method executed"
+      },
+      "FaziPlatform.AuthenticateResponse": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "$ref": "#/components/schemas/FaziPlatform.AuthenticateResponseResult"
+          },
+          "message": {
+            "type": "string",
+            "description": "Error message with message, if there is an exception in code",
+            "nullable": true
+          },
+          "responseCode": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "Presents error code, number different then 200 if error occurred",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": ""
+      },
+      "FaziPlatform.BalanceRequest": {
+        "required": [
+          "gameCode",
+          "gameProviderKey",
+          "token",
+          "userId"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "Session token unique for player"
+          },
+          "userId": {
+            "type": "string",
+            "description": "Player Id unique in system",
+            "format": "uuid"
+          },
+          "gameProviderKey": {
+            "type": "string",
+            "description": "Parameter provided by Platform unique for every RGS. API key generated to ensure security"
+          },
+          "gameCode": {
+            "type": "string",
+            "description": "Game code or name unique for game"
+          }
+        },
+        "additionalProperties": false,
+        "description": ""
+      },
+      "FaziPlatform.BalanceResponseResult": {
+        "type": "object",
+        "properties": {
+          "balance": {
+            "type": "integer",
+            "description": "Player’s balance",
+            "format": "int64",
+            "nullable": true
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO currency code",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Result of method executed"
+      },
+      "FaziPlatform.BalanceResponse": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "$ref": "#/components/schemas/FaziPlatform.BalanceResponseResult"
+          },
+          "message": {
+            "type": "string",
+            "description": "Error message with message, if there is an exception in code",
+            "nullable": true
+          },
+          "responseCode": {
+            "type": "integer",
+            "description": "Presents error code, number different then 200 if error occurred",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": ""
+      },
+      "FaziPlatform.BetRequest": {
+        "required": [
+          "amount",
+          "currency",
+          "gameProviderKey",
+          "roundId",
+          "token",
+          "transactionId",
+          "userId"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "Session token unique for player"
+          },
+          "userId": {
+            "type": "string",
+            "description": "Player Id unique in system",
+            "format": "uuid"
+          },
+          "gameCode": {
+            "type": "string",
+            "description": "Game code or name unique for game",
+            "nullable": true
+          },
+          "gameProviderKey": {
+            "type": "string",
+            "description": "Parameter provided by Platform unique for every RGS. API key generated to ensure security"
+          },
+          "roundId": {
+            "type": "string",
+            "description": "Unique game round identifier in game provider system"
+          },
+          "transactionId": {
+            "type": "string",
+            "description": "Unique transaction id in game provider system"
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO currency code"
+          },
+          "amount": {
+            "type": "integer",
+            "description": "Bet amount in player's currency",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false,
+        "description": ""
+      },
+      "FaziPlatform.BetOrWinResponseResult": {
+        "type": "object",
+        "properties": {
+          "balance": {
+            "type": "integer",
+            "description": "Player’s balance",
+            "format": "int64",
+            "nullable": true
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO currency code",
+            "nullable": true
+          },
+          "extTransactionId": {
+            "type": "string",
+            "description": "Unique transaction id in Platform system",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Result of method executed"
+      },
+      "FaziPlatform.BetOrWinResponse": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "$ref": "#/components/schemas/FaziPlatform.BetOrWinResponseResult"
+          },
+          "message": {
+            "type": "string",
+            "description": "Error message with message, if there is an exception in code",
+            "nullable": true
+          },
+          "responseCode": {
+            "type": "integer",
+            "description": "Presents error code, number different then 200 if error occurred",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": ""
+      },
+      "FaziPlatform.RefundRequest": {
+        "required": [
+          "gameProviderKey",
+          "originalTransactionId",
+          "token",
+          "userId"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "Session token unique for player"
+          },
+          "userId": {
+            "type": "string",
+            "description": "Player Id unique in system",
+            "format": "uuid"
+          },
+          "gameCode": {
+            "type": "string",
+            "description": "Game code or name unique for game",
+            "nullable": true
+          },
+          "gameProviderKey": {
+            "type": "string",
+            "description": "Parameter provided by Platform unique for every RGS. API key generated to ensure security"
+          },
+          "roundId": {
+            "type": "string",
+            "description": "Gets or Sets RoundId",
+            "nullable": true
+          },
+          "transactionId": {
+            "type": "string",
+            "description": "Unique transaction id in game provider system",
+            "nullable": true
+          },
+          "originalTransactionId": {
+            "type": "string",
+            "description": "Transaction id of the original transaction that should be refunded"
+          }
+        },
+        "additionalProperties": false,
+        "description": ""
+      },
+      "FaziPlatform.WinRequest": {
+        "required": [
+          "amount",
+          "currency",
+          "gameProviderKey",
+          "jackpotWin",
+          "roundId",
+          "token",
+          "transactionId",
+          "userId"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "Session token unique for player"
+          },
+          "userId": {
+            "type": "string",
+            "description": "Player Id unique in system",
+            "format": "uuid"
+          },
+          "gameCode": {
+            "type": "string",
+            "description": "Game code or name unique for game",
+            "nullable": true
+          },
+          "gameProviderKey": {
+            "type": "string",
+            "description": "Parameter provided by Platform unique for every RGS. API key generated to ensure security"
+          },
+          "roundId": {
+            "type": "string",
+            "description": "Unique game round identifier in game provider system"
+          },
+          "transactionId": {
+            "type": "string",
+            "description": "Unique transaction id in game provider system"
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO currency code"
+          },
+          "amount": {
+            "type": "integer",
+            "description": "Win amount without jackpot win in player's currency",
+            "format": "int64"
+          },
+          "winType": {
+            "type": "string",
+            "description": "\\\"Regular\\\" for regular round win, \\\"Freespins\\\" for in game free spin win, “FreeRounds” for free rounds win",
+            "nullable": true
+          },
+          "closeRound": {
+            "type": "boolean",
+            "description": "True if game round is closed after this transaction and no more wins from that round should be processed",
+            "nullable": true
+          },
+          "jackpotWin": {
+            "type": "integer",
+            "description": "Jackpot win amount in player's currency",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false,
+        "description": ""
+      }
+    }
+  }
+}

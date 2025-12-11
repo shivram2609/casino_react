@@ -1,0 +1,947 @@
+.herobanner {
+    background: #020024;
+    /* background: linear-gradient(172.75deg, #4f50a3 16.45%, #8671cc 92.12%); */
+    background: linear-gradient(180deg, #1D010E 0%, #20020E 12.4%, #18010B 100%);
+    /* background: linear-gradient(90deg, #000000 0%, #700103 100%); */
+
+    /* padding: 0rem 0 3rem 0; */
+    position: relative;
+}
+
+.bannerrightmain {
+    padding-right: 0;
+    position: relative;
+}
+
+.herobannercontent {
+    margin: 15px 0 0 20px;
+}
+
+.playgamebtn {
+    padding-bottom: 3rem;
+}
+
+.playgamebtn .btn-primary {
+    background: #37d66f;
+    background: linear-gradient(180deg, #CC2929 0%, #A61919 100%);
+    color: #fff;
+    border: 0;
+    font-weight: 600;
+    padding: 10px 20px 10px 20px;
+    margin-right: 20px;
+}
+
+.playgamebtn .btn-default {
+    border: 1px solid #CC2929;
+    border-radius: 8px;
+    background-color: transparent;
+    color: #fff;
+    padding: 8px 25px 8px 25px;
+    position: relative;
+}
+
+/* .playgamebtn .btn-default::after{
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+   border-image: linear-gradient(90deg, #37d66f 0%, #36ffa1 100%); 
+    border-radius: 10px; 
+    z-index: 1;  
+} */
+.herobannercontent h6 {
+    color: #EB2F2F;
+    font-size: 26px;
+    padding-bottom: 0px;
+    font-weight: bold;
+}
+
+.herobannercontent h1 {
+    color: #fff;
+    font-size: 56px;
+    line-height: 70px;
+    padding-bottom: 5px;
+}
+
+.herobannercontent p {
+    color: #fff;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+section.topgamemain {
+    padding: 30px 0;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+section.livegamemain {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* .banner-rightimg {
+    position: relative;
+} */
+.banner-rightimg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.herobanner .slick-dots {
+    bottom: 11px;
+}
+
+.herobanner .slick-dots li button:before {
+    font-size: 20px;
+    opacity: 1;
+}
+
+.herobanner .slick-dots li.slick-active button:before {
+    opacity: 1;
+    color: #CC2929;
+}
+
+.slick-dots li button:before {
+    color: #fff;
+}
+
+.herobanner .container-fluid {
+    padding-right: 0;
+}
+
+.banner-rightimg img {
+    width: 98%;
+    /* margin-left: auto; */
+    height: 100%;
+    display: flex;
+    /* clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%); */
+}
+
+section.showgamemain {
+    margin-top: 22px;
+}
+
+.showgametext {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.gamedata {
+    border: 1px solid #CC2929;
+    background-color: #162432;
+    color: #fff;
+    text-align: center;
+    padding: 14px 14px 14px 14px;
+    border-radius: 8px;
+}
+
+.gamedata p {
+    margin: 0;
+    padding-top: 12px;
+}
+
+.showsearch {
+    align-items: center;
+}
+
+.searchgamedata span svg {
+    height: 20px;
+    width: 20px;
+    fill: #37d66f;
+    rotate: 82deg;
+}
+
+.searchgamedata {
+    position: relative;
+}
+
+.searchgamedata .form-control {
+    background-color: #162432;
+    padding: 8px 0 8px 36px;
+    color: #fff;
+    border-color: #CC2929;
+}
+
+.searchgamedata .form-control::placeholder {
+    color: #9fa5a8;
+}
+
+.searchgamedata span {
+    position: absolute;
+    top: 9px;
+    left: 8px;
+}
+
+section.newgamemain {
+    padding: 50px 0;
+}
+
+.newgameheader {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.newgamecontent {
+    display: flex;
+    align-items: center;
+}
+
+.newgamecontent h2 {
+    margin: 0;
+    color: #fff;
+    font-size: 30px;
+    padding-left: 10px;
+}
+
+.newgamelist {
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.newgamelist .fullgame {
+    width: 100%;
+}
+
+.newgamebtn .btn.btn-primary {
+    background-color: #162432;
+    border: 1px solid #37d66f;
+    border-radius: 8px;
+}
+
+.newgamelist .fullgame {
+    width: 100%;
+    transform: scale(1.3);
+    transition: 0.3s ease-out;
+}
+
+.playgamehover .likegame {
+    position: absolute;
+    right: 19px;
+    top: 14px;
+}
+
+.showgamedata {
+    margin-bottom: 20px;
+}
+
+.showgamedata .card {
+    position: relative;
+    /* background: radial-gradient(#111 50%, #000 100%); */
+    background-color: transparent;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 30px;
+}
+
+.showgamedata .card .fullgame {
+    transition: all .3s ease-out;
+    border-radius: 30px;
+    border: 2px solid #CC2929;
+}
+
+.showgamedata .card:hover .fullgame {
+    transform: scale(1.1) translateY(-20px);
+    opacity: 0.3;
+}
+
+.overlay {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+
+    padding: 15px;
+    text-align: center;
+    color: #fff;
+}
+
+.likegame {
+    transform: translateY(0px);
+    opacity: 0;
+    transition: all .3s ease-out;
+    position: absolute;
+    right: 21px;
+    top: 15px;
+}
+
+.playnow {
+    transform: translateY(130px);
+    opacity: 0;
+    transition: all .3s ease-out 0.2s;
+    display: flex;
+    justify-content: center;
+}
+
+.link-a {
+    display: inline-block;
+    background: linear-gradient(180deg, #CC2929 0%, #A61919 100%);
+    color: #000;
+    padding: 8px 37px;
+    border-radius: 5px;
+    transform: translateY(130px);
+    opacity: 0;
+    transition: all .3s ease-out .4s;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.showgamedata .card:hover .overlay .likegame {
+    opacity: 1;
+    transform: translateY(0);
+    position: absolute;
+    right: 21px;
+    top: 15px;
+}
+
+.showgamedata .card:hover .overlay .playnow {
+    opacity: 1;
+    transform: translateY(40px);
+    display: flex;
+    justify-content: center;
+}
+
+.showgamedata .card:hover .overlay .link-a {
+    opacity: 1;
+    transform: translateY(56px);
+}
+
+.topgamelist {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.topgamecontent {
+    display: flex;
+    align-items: center;
+}
+
+.topgamebtn .btn.btn-primary {
+    background-color: rgb(22, 36, 50);
+    border: 1px solid rgb(55, 214, 111);
+    border-radius: 8px;
+    margin-right: 8rem;
+}
+
+.topgamecontent h2 {
+    margin: 0;
+    color: #fff;
+    font-size: 30px;
+    padding-left: 10px;
+}
+
+.topgameslider .slick-prev {
+    left: 0;
+}
+
+.topgameslider .slick-next {
+    right: 0;
+}
+
+/***slider***/
+.topgamedata:first-child {
+    padding: 0 16px 0 0px;
+}
+
+.topgamedata {
+    margin-bottom: 15px;
+}
+
+.topgamedata .card {
+    position: relative;
+    background-color: #0000;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 30px;
+    border: 2px solid #cc2929;
+}
+
+.topgamedata .card .fullgame {
+    /* transform: scale(1.3); */
+    transition: 0.3s ease-out;
+}
+
+.topgamedatas .card:hover .fullgame {
+    transform: scale(1.1) translateY(-20px);
+    opacity: 0.3;
+}
+
+.topgamedata .card:hover .fullgame {
+    transform: scale(1.1) translateY(-20px);
+    opacity: 0.3;
+}
+
+.topgamedatas {
+    margin-bottom: 15px;
+}
+
+.topgamedatas .card {
+    position: relative;
+    background-color: #0000;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 30px;
+    border: 2px solid #cc2929;
+}
+
+.topgamedatas .card .fullgame {
+    /* transform: scale(1.3); */
+    transition: 0.3s ease-out;
+}
+
+.topgamedatas .card:hover .fullgame {
+    transform: scale(1.1) translateY(-20px);
+    opacity: 0.3;
+}
+
+.topgamedatas.mascotgames .card {
+    min-height: 140px;
+}
+
+.topgamedata.mascot-games .card {
+    min-height: 105px
+}
+
+.overlay {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+
+    padding: 15px;
+    text-align: center;
+    color: #fff;
+}
+
+.likegame {
+    transform: translateY(0px);
+    opacity: 0;
+    transition: all .3s ease-out;
+    position: absolute;
+    right: 21px;
+    top: 15px;
+}
+
+.playnow {
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all .3s ease-out 0.2s;
+    display: flex;
+    justify-content: center;
+}
+
+.topgamedatas.popgames .playnow {
+    transform: translateY(120px);
+}
+
+.topgamedatas.fazi-games .playnow {
+    transform: translateY(120px);
+}
+
+.topgamedata .link-a {
+    display: inline-block;
+    background: linear-gradient(180deg, #CC2929 0%, #A61919 100%);
+    color: #000;
+    padding: 8px 37px;
+    border-radius: 5px;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all .3s ease-out .4s;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.topgamedata .card:hover .overlay .likegame {
+    opacity: 1;
+    transform: translateY(0);
+    position: absolute;
+    right: 21px;
+    top: 15px;
+}
+
+.topgamedata .card:hover .overlay .playnow,
+.topgamedatas .card:hover .overlay .playnow,
+.topgamedatas.popgames .card:hover .overlay .playnow,
+.topgamedatas.fazi-games .card:hover .overlay .playnow {
+    opacity: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.topgamedata .card:hover .overlay .playnow {
+    transform: translateY(23px);
+}
+
+.topgamedata.popok .card:hover .overlay .playnow {
+    transform: translateY(54px);
+}
+
+.topgamedatas.popok .card:hover .overlay .playnow {
+    transform: translateY(74px);
+}
+
+.topgamedatas .card:hover .overlay .playnow {
+    transform: translateY(30px);
+}
+
+.fazi-games .topgamedatas .card:hover .overlay .playnow {
+    transform: translateY(18px);
+}
+
+.topgamedatas.popgames .card:hover .overlay .playnow {
+    transform: translateY(75px);
+}
+
+.topgamedatas.fazi-games .card:hover .overlay .playnow {
+    transform: translateY(35px);
+}
+
+@media (width >=992px) {
+    .row .skill-game {
+        width: 20%;
+    }
+}
+
+.playnow img {
+    width: 40px;
+}
+
+.topgamedata .card:hover .overlay .link-a {
+    opacity: 1;
+    transform: translateY(56px);
+}
+
+.topgamelist {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.topgamecontent {
+    display: flex;
+    align-items: center;
+}
+
+.topgamebtn .btn.btn-primary {
+    background-color: #CC292914;
+    border: 1px solid #cc2929;
+    border-radius: 8px;
+}
+
+.topgamecontent h2 {
+    margin: 0;
+    color: #fff;
+    font-size: 30px;
+    padding-left: 10px;
+}
+
+.topgameslider .slick-prev {
+    right: 40px;
+    top: -38px;
+    left: auto;
+}
+
+.topgameslider .slick-next {
+    right: 0;
+    top: -38px;
+}
+
+.topgameslider .slick-next::before,
+.topgameslider .slick-prev:before {
+    display: none;
+}
+
+.sliderright-icon {
+    display: block;
+    right: 17px;
+    position: absolute;
+    top: -57px;
+    border: 1px solid #cc2929;
+    background-color: #CC292914;
+    padding: 3px 10px 4px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.sliderright-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: #fff;
+}
+
+a:-webkit-any-link:focus-visible {
+    outline-offset: 0px;
+}
+
+:focus-visible {
+    outline: -webkit-focus-ring-color auto 0px;
+}
+
+.slidelefticon {
+    display: block;
+    right: 71px;
+    position: absolute;
+    top: -57px;
+    border: 1px solid #cc2929;
+    background-color: #CC292914;
+    padding: 3px 10px 4px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.slidelefticon:hover,
+.sliderright-icon:hover {
+    background-color: #CC292914;
+}
+
+.slidelefticon:hover svg,
+.sliderright-icon:hover svg {
+    fill: #fff;
+}
+
+.slidelefticon svg {
+    width: 20px;
+    height: 20px;
+    fill: #fff;
+}
+
+.livegamemain {
+    padding: 30px 0;
+}
+
+.playnow .btn-primarylist {
+    background-color: transparent;
+    border: 0;
+}
+
+.megaJackpot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.majorJackpot {
+    display: flex;
+    align-items: center;
+}
+
+.minorJackpot {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+}
+
+.doticonlist {
+    position: absolute;
+    left: 0;
+    z-index: -9;
+}
+
+.doticonlist img {
+    width: 100%;
+}
+
+.megaJackpot p,
+.majorJackpot p,
+.minorJackpot p {
+    color: #eb2f2f;
+    text-transform: uppercase;
+    margin-bottom: 0;
+    font-size: 14px;
+    padding-bottom: 0px;
+    font-weight: bold;
+
+}
+
+.megajackpoticon img {
+    width: 72px;
+}
+
+.megaJackpot h6,
+.majorJackpot h6,
+.minorJackpot h6 {
+    color: #fff;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.herobannercontentdata {
+    position: relative;
+}
+
+@media screen and (min-width: 1024px) {
+    .banner-rightimg .mobileherobanner {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 1024px) {
+
+    /* .banner-rightimg{
+        display: none;
+    } */
+    .herobanner {
+        background: #020024;
+        background: linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0) 9.62%);
+        position: relative;
+    }
+
+    .herobanner {
+        padding: 1rem 0 1rem 0;
+    }
+
+    .herobannercontent {
+        text-align: left;
+        margin: 0;
+    }
+
+    .banner-rightimg {
+        position: relative;
+    }
+
+    .banner-rightimg .webherobanner {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 991px) {
+    .herobannercontent h6 {
+        font-size: 18px;
+    }
+
+    .herobannercontent h1 {
+        font-size: 50px;
+        line-height: 60px;
+        padding-bottom: 0px;
+    }
+
+    .herobannercontent p {
+        font-size: 16px;
+        margin-bottom: 11px;
+    }
+
+    section.newgamemain {
+        padding: 30px 0;
+    }
+
+    section.topgamemain {
+        padding: 10px 0;
+    }
+
+    .topgamebtn .btn.btn-primary {
+        margin-right: 0rem;
+    }
+
+    .topgamelist {
+        margin-bottom: 30px;
+    }
+
+    .overlay {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        align-items: center;
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        padding: 15px;
+        text-align: center;
+        color: #fff;
+        display: none;
+    }
+
+    .playnow {
+        transform: translateY(0px);
+        opacity: 1;
+        transition: all .3s ease-out .2s;
+        display: flex;
+        justify-content: center;
+    }
+
+    .topgamedata .card:hover .overlay .playnow {
+        opacity: 1;
+        transform: translateY(0px);
+        display: flex;
+        justify-content: center;
+    }
+
+    .topgamedata .card:hover .fullgame {
+        transform: none;
+        opacity: 1;
+    }
+
+    .playnow:focus-visible {
+        outline: 0;
+    }
+
+    .slidelefticon,
+    .sliderright-icon {
+        display: none;
+    }
+
+    .herobanner .container-fluid {
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    .herobannercontent {
+        margin-left: 15px;
+    }
+
+    .doticonlist {
+        display: none;
+    }
+
+    .megajackpoticon img {
+        width: 30px;
+    }
+
+    .herobannercontentdata {
+        padding: 0 15px;
+    }
+
+    .megaJackpot p,
+    .majorJackpot p,
+    .minorJackpot p {
+        font-size: 14px;
+
+    }
+
+    .jacpotlist {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .megaJackpot h6,
+    .majorJackpot h6,
+    .minorJackpot h6 {
+        font-size: 23px;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .herobannercontent h1 {
+        font-size: 32px;
+        line-height: 38px;
+        padding-bottom: 0;
+    }
+
+    .playgamebtn .btn-primary {
+        padding: 6px 12px;
+        margin-right: 10px;
+        font-size: 12px;
+    }
+
+    .playgamebtn .btn-default {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    .newgamecontent h2 {
+        font-size: 20px;
+        padding-left: 6px;
+    }
+
+    .newgamecontent img {
+        width: 30px;
+    }
+
+    .newgamebtn .btn.btn-primary {
+        font-size: 14px;
+    }
+
+    .topgamecontent img {
+        width: 30px;
+    }
+
+    .topgamecontent h2 {
+        font-size: 20px;
+        padding-left: 6px;
+    }
+
+    .showgamedata .card:hover .overlay .playnow {
+        opacity: 1;
+        transform: translateY(100px);
+        display: flex;
+        justify-content: center;
+    }
+
+    .link-a {
+        display: inline-block;
+        background: linear-gradient(180deg, #CC2929 0%, #A61919 100%);
+        color: #000;
+        padding: 8px 20px;
+        border-radius: 5px;
+        transform: translateY(120px);
+        opacity: 0;
+        transition: all .3s ease-out .4s;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .showgamedata .card:hover .overlay .link-a {
+        opacity: 1;
+        transform: translateY(120px);
+    }
+
+    .showgamedata .card:hover .overlay .playnow img {
+        width: 45px;
+    }
+
+    .topgamedata .card:hover .overlay .playnow img {
+        width: 45px;
+    }
+
+    .topgamedata .link-a {
+        display: inline-block;
+        background: linear-gradient(180deg, #CC2929 0%, #A61919 100%);
+        color: #000;
+        padding: 8px 20px;
+        border-radius: 5px;
+        transform: translateY(120px);
+        opacity: 0;
+        transition: all .3s ease-out .4s;
+        font-size: 16px;
+        font-weight: 600;
+    }
+}
+
+@media screen and (max-width: 430px) {
+    .showgamedata .card:hover .overlay .playnow {
+        transform: translateY(70px);
+    }
+
+    .showgamedata .card:hover .overlay .link-a {
+        opacity: 1;
+        transform: translateY(80px);
+    }
+}
+
+/* .topgames-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+  } */
+
+.btn.btn-danger {
+    background: linear-gradient(#cc2929 0%, #a61919 100%);
+}
+
+.btn.btn-danger:hover {
+    background: linear-gradient(#ec6060 0%, #a61919 100%);
+}

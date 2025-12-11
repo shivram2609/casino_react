@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>PLINKO</title>
+    <link rel="stylesheet" href="css/reset.css" type="text/css">
+    <link rel="stylesheet" href="css/main.css" type="text/css">
+    <link rel="stylesheet" href="css/orientation_utils.css" type="text/css">
+    <link rel='shortcut icon' type='image/x-icon' href='./favicon.ico' />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, user-scalable=no, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, minimal-ui" />
+    <meta name="msapplication-tap-highlight" content="no" />
+
+    <script type="text/javascript" src="js/jquery-3.2.1.min.js"></script>
+    <script type="text/javascript" src="js/createjs.min.js"></script>
+    <script type="text/javascript" src="js/howler.min.js"></script>
+    <script type="text/javascript" src="js/platform.js"></script>
+    <script type="text/javascript" src="js/screenfull.js"></script>
+    <script type="text/javascript" src="js/sprintf.js"></script>
+    <script type="text/javascript" src="js/ctl_utils.js"></script>
+    <script type="text/javascript" src="js/sprite_lib.js"></script>
+    <script type="text/javascript" src="js/settings.js"></script>
+    <script type="text/javascript" src="js/CLang.js"></script>
+    <script type="text/javascript" src="js/CPreloader.js"></script>
+    <script type="text/javascript" src="js/CMain.js"></script>
+    <script type="text/javascript" src="js/CTextButton.js"></script>
+    <script type="text/javascript" src="js/CToggle.js"></script>
+    <script type="text/javascript" src="js/CGfxButton.js"></script>
+    <script type="text/javascript" src="js/CMenu.js"></script>
+    <script type="text/javascript" src="js/CGame.js"></script>
+    <script type="text/javascript" src="js/CInterface.js"></script>
+    <script type="text/javascript" src="js/CCreditsPanel.js"></script>
+    <script type="text/javascript" src="js/CAreYouSurePanel.js"></script>
+    <script type="text/javascript" src="js/CEndPanel.js"></script>
+    <script type="text/javascript" src="js/CGridMapping.js"></script>
+    <script type="text/javascript" src="js/CCell.js"></script>
+    <script type="text/javascript" src="js/CBall.js"></script>
+    <script type="text/javascript" src="js/CBallGenerator.js"></script>
+    <script type="text/javascript" src="js/CInsertTubeController.js"></script>
+    <script type="text/javascript" src="js/CSlot.js"></script>
+    <script type="text/javascript" src="js/CScoreBasketController.js"></script>
+    <script type="text/javascript" src="js/CBasket.js"></script>
+    <script type="text/javascript" src="js/CGUIExpandible.js"></script>
+    <script type="text/javascript" src="js/CCTLText.js"></script>
+
+</head>
+
+<body ondragstart="return false;" ondrop="return false;">
+    <div style="position: fixed; background-color: transparent; top: 0px; left: 0px; width: 100%; height: 100%"></div>
+    <script type="module">
+        import { getQueryParam, fetchUserDetails, updateBalance, logActivity, getUrls,updateBankCash, updateJackpot } from '../../js/game_common.js';
+
+        $(document).ready(function () {
+
+            // let frontendUrl = '';
+            // fetch('/api/config')
+            // .then(response => response.json())
+            // .then(config => {
+            //     frontendUrl = config.frontendUrl; // Assign the value to the global variable
+            //     // console.log('Frontend URL:', config.frontendUrl);
+            // });
+
+            (async function () {
+                let frontendUrl = '';
+                let urls = await getUrls();
+                frontendUrl = urls.frontendUrl;
+                const token = getQueryParam("token");
+                var gameName = new URLSearchParams(window.location.search);
+                gameName = gameName.get('gamename');
+
+                if (!token) {
+                    alert("Authentication token missing. Please login again.");
+                    return;
+                }
+
+                let user = null;
+                let balance = 0;
+                let betAmount = 0;
+                let bank_cash = 0;
+
+                // Fetch user details and update balance
+                user = await fetchUserDetails(token);
+                if (user) {
+                    console.log(user)
+                    balance = user.balance ? parseFloat(user.balance) : 0;
+                    bank_cash = user.bank_cash ? parseFloat(user.bank_cash) : 0;
+                    initializeGame(balance,bank_cash);
+                }
+
+                // Function to initialize the game with dynamic balance
+                function initializeGame(userBalance,bank_cash) {
+                    balance = userBalance;
+                    bank_cash = bank_cash 
+                    console.log("Initializing game with balance:", userBalance); // Debugging log
+                    var oMain = new CMain({
+                        start_credit: userBalance,  // ✅ Ensure balance is properly formatted
+                        start_bet:1,
+                        max_multiplier: 5,
+                        bank_cash: bank_cash,
+                        // prize: [0, 20, 100, 50, 0, 10],
+                        // prize: [0, 2, 8, 4, 0, 3],
+
+                        prize: [0, 2, 10, 5, 0, 1],  
+                        prize_probability: [10, 8, 1, 4, 10, 10],
+                        audio_enable_on_startup: false,
+                        show_credits:false,
+                        fullscreen: true,
+                        check_orientation: true,
+                        ad_show_counter: 5
+                    });
+
+                    // Handle win/loss event
+                    $(oMain).on("end_game", async function (evt, winAmount) {
+                        console.log("Game ended with win amount:", winAmount); // Debugging log
+                        // let result = winAmount > 0 ? "win" : "lose"; // ✅ Determine result
+
+                        // if (winAmount > 0) {
+                        //     await updateBalance(winAmount); // Add winnings
+                        // }
+
+                        // await logActivity(0, winAmount, "Plinko", result); // ✅ Log win/loss result
+                    });
+
+                    $(oMain).on("start_session", function (evt) {
+                        console.log("start_session");
+                        if (getParamValue('ctl-arcade') === "true") {
+                            parent.__ctlArcadeStartSession();
+                        }
+                        //...ADD YOUR CODE HERE EVENTUALLY
+                    });
+
+                    $(oMain).on("end_session", function (evt) {
+                        console.log("end_session");
+                        window.top.location.href = frontendUrl + "/"
+                        if (getParamValue('ctl-arcade') === "true") {
+                            parent.__ctlArcadeEndSession();
+                        }
+                        //...ADD YOUR CODE HERE EVENTUALLY
+                    });
+
+                    $(oMain).on("end_level", function (evt, iLevel) {
+                        console.log("end_level");
+
+
+                        if (getParamValue('ctl-arcade') === "true") {
+                            parent.__ctlArcadeEndLevel({ level: iLevel });
+                        }
+                        //...ADD YOUR CODE HERE EVENTUALLY
+                    });
+
+                    // Handle bet placement
+                    $(oMain).on("bet_placed", async function (evt, placedBet, iMoney,iBankCash) {
+                        // if (balance < placedBet) {
+                        //     alert("Insufficient balance!");
+                        //     return;
+                        // }
+                        betAmount = placedBet;
+                        balance = await updateBalance(user.id, iMoney, token); // Deduct bet amount
+                        bank_cash= await updateBankCash(iBankCash,token);
+                        await updateJackpot({
+                            mega: parseFloat((betAmount * 0.05).toFixed(2)),
+                            major: parseFloat((betAmount * 0.03).toFixed(2)),
+                            minor: parseFloat((betAmount * 0.02).toFixed(2)),
+                        }, token);
+                    });
+                    // $(oMain).on("win_lose", async function (evt, iCurWin, iCurBet, iMoney, iBankCash) {
+                    //         let winAmount = iCurWin;
+                    //         console.log(iMoney,"iMoney");
+                    //         balance = await updateBalance(user.id, -iCurBet, token); // Deduct bet amount
+                    //         let result = (winAmount > betAmount) ? "win" : (winAmount === betAmount) ? "even" : "lose"; // ✅ Determine result
+                    //         // console.log(bank_cash,"bank cash in win lose function",winAmount,"win",iCurBet,"bet",iBankCash,"ibank cash")
+                    //         let isWin = winAmount > 0;
+                    //         // if (isWin) {
+                                
+                    //         let finalBankCash = iBankCash; // ✅ Deduct only if the user wins
+                    //         console.log("User won! Updating balance...",finalBankCash);
+
+                    //         // ✅ Update user balance with winnings
+                    //         balance = await updateBalance(user.id, iMoney, token);
+
+                    //         // ✅ Update bank cash only if winAmount > 0
+                    //         bank_cash = await updateBankCash(finalBankCash, token);
+
+                    //         console.log(`Updated Bank Cash: ${bank_cash}, Updated User Balance: ${balance}`);
+                    //         // } else {
+                    //         //     console.log("User lost, no changes to bank cash.");
+                    //         // }
+                    //         await logActivity(user.id, iCurBet, winAmount, gameName, result, token); // ✅ Log win/loss result
+                    //         // handleWinLose(iCurWin, iCurBet, iMultiply, iBankCash);
+                    //     });
+
+                    $(oMain).on("save_score", async function (evt, iCurWin, iCurBet, iMoney, iBankCash) {
+                        let winAmount = iCurWin;
+                        console.log("sffsfsfssfsfsfs score",iMoney)
+                        balance = await updateBalance(user.id, iMoney, token);
+                        let finalBankCash = iBankCash; // ✅ Deduct only if the user wins
+                        // ✅ Update bank cash only if winAmount > 0
+                        bank_cash = await updateBankCash(finalBankCash, token);
+                        let result = (winAmount > betAmount) ? "win" : (winAmount === betAmount) ? "even" : "lose"; // ✅ Determine result
+                        // console.log(bank_cash,"bank cash in win lose function",winAmount,"win",iCurBet,"bet",iBankCash,"ibank cash")
+                        let isWin = winAmount > 0;
+                        // if (isWin) {
+                            
+                        console.log("User won! Updating balance...",finalBankCash);
+
+                        // ✅ Update user balance with winnings
+                        // balance = await updateBalance(user.id, iMoney, token);
+                        console.log(`Updated Bank Cash: ${bank_cash}, Updated User Balance: ${balance}`);
+                        // } else {
+                        //     console.log("User lost, no changes to bank cash.");
+                        // }
+                        await logActivity(user.id, iCurBet, winAmount, gameName, result, token); // ✅ Log win/loss result
+
+                        if (getParamValue('ctl-arcade') === "true") {
+                            console.log("ctl-arcade");
+                            parent.__ctlArcadeSaveScore({ score: iScore, mode: szMode });
+                        }
+                        //...ADD YOUR CODE HERE EVENTUALLY
+                    });
+
+
+                    $(oMain).on("start_level", function (evt, iLevel) {
+                        console.log("start_level");
+                        if (getParamValue('ctl-arcade') === "true") {
+                            parent.__ctlArcadeStartLevel({ level: iLevel });
+                        }
+                        //...ADD YOUR CODE HERE EVENTUALLY
+                    });
+
+
+
+                    $(oMain).on("show_interlevel_ad", function (evt) {
+                        if (getParamValue('ctl-arcade') === "true") {
+                            parent.__ctlArcadeShowInterlevelAD();
+                        }
+                        //...ADD YOUR CODE HERE EVENTUALLY
+                    });
+
+                    $(oMain).on("share_event", function (evt, iScore) {
+                        if (getParamValue('ctl-arcade') === "true") {
+                            parent.__ctlArcadeShareEvent({
+                                img: TEXT_SHARE_IMAGE,
+                                title: TEXT_SHARE_TITLE,
+                                msg: TEXT_SHARE_MSG1 + iScore + TEXT_SHARE_MSG2,
+                                msg_share: TEXT_SHARE_SHARE1 + iScore + TEXT_SHARE_SHARE1
+                            });
+                        }
+                        //...ADD YOUR CODE HERE EVENTUALLY
+                    });
+
+
+
+                    if (isIOS()) {
+                        setTimeout(function () { sizeHandler(); }, 200);
+                    } else {
+                        sizeHandler();
+                    }
+                }
+
+                // Fetch user details on page load
+                // await fetchUserDetails();
+            })();
+        });
+    </script>
+
+
+    <div class="check-fonts">
+        <p class="check-font-1">impact</p>
+    </div>
+
+
+    <canvas id="canvas" class='ani_hack' width="1280" height="1920"> </canvas>
+    <div data-orientation="portrait" class="orientation-msg-container">
+        <p class="orientation-msg-text">Please rotate your device</p>
+    </div>
+    <div id="block_game"
+        style="position: fixed; background-color: transparent; top: 0px; left: 0px; width: 100%; height: 100%; display:none">
+    </div>
+
+</body>
+
+</html>

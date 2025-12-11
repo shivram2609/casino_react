@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms & Conditions - Betstream Casino</title>
+</head>
+<body>
+
+  <p><strong>Effective Date: 20/02/2025</strong></p>
+  <p>Welcome to Betstream Casino. By accessing and using our online casino web application (the “Website”), you confirm your acceptance of these Terms & Conditions (the "Agreement"). Please read them carefully before proceeding.</p>
+  <p>These Terms & Conditions govern the relationship between Betsream Casino (the “Company” or “Casino”) and its users.</p>
+  <p>The English version prevails in case of discrepancies.</p>
+
+  <h2>1. General Provisions</h2>
+  <p>1.1. By registering and using the Website, you acknowledge the inherent financial risks associated with online gambling.</p>
+  <p>1.2. It is your responsibility to ensure that online gambling is legal in your jurisdiction. The Company does not provide legal advice and assumes no responsibility for any legal consequences resulting from your use of the Website.</p>
+  <p>1.3. Betsream Casino is operated by AXN Sports Ltd, a company registered under the laws of the UK, with a registered office at 27 Old Gloucester Street, London, WC1N 3AX.</p>
+  <p>1.4. The Company reserves the right to modify these Terms & Conditions at any time. Notice of significant changes will be provided via email or Website notification. However, it is the player's responsibility to review these Terms periodically.</p>
+  <p>1.5. By creating an account, you consent to receiving communications via email, SMS, or phone calls regarding your account, promotional offers, and important notifications. You can opt out of marketing messages but will still receive essential account-related communications.</p>
+
+  <h2>2. Account Registration & Restrictions</h2>
+  <p>2.1. To create an account, you must be at least 18 years old (or the legal age of gambling in your jurisdiction, if higher).</p>
+  <p>2.2. The Casino reserves the right to verify the identity of its users at any time. Failure to provide requested documents may result in account suspension or closure.</p>
+  <p>2.3. The use of VPNs or proxy services to bypass geographical restrictions is strictly prohibited and may result in account termination and forfeiture of winnings.</p>
+  <p>2.4. Each player is allowed only one account. Multiple accounts per user may result in all accounts being closed.</p>
+
+  <h2>3. Availability of Games & Blacklisted Countries</h2>
+  <p>Certain games and services may be restricted in specific jurisdictions due to regulatory requirements or game provider policies.</p>
+  <h3>3.1. Games Unavailable in Specific Countries</h3>
+  <ul>
+    <li>Fashion TV Video Slot – Not available in Cuba, Jordan, Turkey, Saudi Arabia.</li>
+    <li>Planet of the Apes Video Slot – Not available in Azerbaijan, China, India, Malaysia, Qatar, Russia, Thailand, Turkey, Ukraine.</li>
+    <li>Vikings Video Slot – Not available in Azerbaijan, Cambodia, Canada, China, France, India, Indonesia, Laos, Malaysia, Myanmar, Papua New Guinea, Qatar, Russia, South Korea, Thailand, Turkey, Ukraine, United States.</li>
+    <li>Narcos Video Slot – Not available in Indonesia, South Korea.</li>
+    <li>Universal Monsters Slots (Dracula, Creature from the Black Lagoon, Phantom’s Curse, The Invisible Man) – Available only in Andorra, Armenia, Azerbaijan, Belarus, Bosnia and Herzegovina, Georgia, Iceland, Liechtenstein, Moldova, Monaco, Montenegro, Norway, Russia, San Marino, Serbia, Ukraine, North Macedonia, Turkey, Austria, Cyprus, Finland, Germany, Greece, Hungary, Ireland, Luxembourg, Malta, Netherlands, Poland, Slovakia, Slovenia, Sweden.</li>
+    <li>Guns & Roses, Jimi Hendrix, Motörhead Video Slots – Not available in Afghanistan, Albania, Algeria, Angola, Australia, Bahamas, Botswana, Cambodia, Ecuador, Guyana, Hong Kong, Indonesia, Iran, Iraq, Israel, Kuwait, Laos, Myanmar, Namibia, Nicaragua, North Korea, Pakistan, Panama, Papua New Guinea, Philippines, Singapore, South Korea, Sudan, Syria, Taiwan, Uganda, Yemen, Zimbabwe.</li>
+  </ul>
+
+  <h3>3.2. Jackpot Restrictions</h3>
+  <p>Players from the following countries are not eligible to win any jackpots from the jackpot games:</p>
+  <ul>
+    <li>Australia, Azerbaijan, China, Denmark, India, Israel, Italy, Japan, Malaysia, Qatar, Russia, Spain, Thailand, Tunisia, Turkey, Ukraine.</li>
+  </ul>
+  <p>If a player from these countries wins a jackpot, the jackpot win will be annulled.</p>
+
+  <h3>3.3. Provider-Specific Restrictions</h3>
+  <ul>
+    <li>NYX Games – Not available to players from Canada.</li>
+    <li>Microgaming Games – Not available in USA, Singapore, Italy, Denmark, South Africa, France, UK, Spain, Belgium, Australia, Taiwan, Philippines.</li>
+    <li>Play’n GO Games – Not available in USA, UK, Denmark, Italy, Malta, Curaçao.</li>
+    <li>Yggdrasil Games – Not available in USA, UK, Denmark, Italy, Malta, Curaçao.</li>
+    <li>Evolution Gaming – Not available in USA, UK, Denmark, Italy, Malta, Curaçao.</li>
+  </ul>
+
+  <h2>4. Deposits, Withdrawals & Financial Transactions</h2>
+  <p>4.1. All deposits must be made using payment methods registered in the player's name.</p>
+  <p>4.2. The Casino reserves the right to verify transactions and request additional documentation before processing withdrawals.</p>
+  <p>4.3. Withdrawals may be subject to processing fees and limits, as indicated on the Website.</p>
+  <p>4.4. The Company reserves the right to conduct security checks and may withhold withdrawals until verification procedures are complete.</p>
+
+  <h2>5. Responsible Gambling</h2>
+  <p>5.1. Players can set deposit limits, session time limits, or request self-exclusion through their account settings.</p>
+  <p>5.2. If you believe you have a gambling problem, please contact our support team or seek help from responsible gambling organizations.</p>
+  <p>5.3. The Casino may suspend or close accounts of players showing signs of problematic gambling behavior.</p>
+
+  <h2>6. Fraud & Abuse Prevention</h2>
+  <p>6.1. The Casino strictly prohibits fraudulent activities, including but not limited to:</p>
+  <ul>
+    <li>Multi-accounting</li>
+    <li>Bonus abuse</li>
+    <li>Money laundering</li>
+    <li>Use of automated betting software or bots</li>
+  </ul>
+  <p>6.2. If fraudulent activity is detected, the Casino reserves the right to suspend or terminate the player's account and confiscate any funds.</p>
+
+  <h2>7. Limitation of Liability</h2>
+  <p>7.1. The Casino provides its services "as is" and does not guarantee uninterrupted availability.</p>
+  <p>7.2. The Company shall not be liable for financial losses, data loss, or service interruptions due to external factors such as cyber-attacks or technical failures.</p>
+  <p>7.3. The maximum liability of the Company shall not exceed the amount deposited by the player.</p>
+
+  <h2>8. Dispute Resolution</h2>
+  <p>8.1. In case of disputes, players should contact customer support. If a resolution is not reached, the dispute may be escalated to an independent regulatory authority.</p>
+  <p>8.2. The governing law of this Agreement shall be the laws of Ireland, and disputes shall be settled in the courts of Ireland.</p>
+
+  <h2>9. Contact Information</h2>
+  <p>For any questions or concerns, please contact our support team at:</p>
+  <p><strong>Email:</strong> <a href="mailto:office@axnsports.co.uk">office@axnsports.co.uk</a></p>
+
+</body>
+</html>

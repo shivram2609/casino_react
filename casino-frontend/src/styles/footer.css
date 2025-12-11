@@ -1,0 +1,220 @@
+section.footermain {
+    padding: 50px 0;
+    border: 1px solid #CC292929
+}
+.newletter ul li svg {
+    height: 20px;
+    width: 20px;
+}
+.footerlogo h4 {
+    font-size: 14px;
+}
+.footerlogo img {
+    padding-bottom: 20px;
+}
+.footerlogo p {
+    color: #fff;
+    font-size: 12px;
+    margin: 0;
+    padding-bottom: 8px;
+}
+.ourcompany, .support {
+    color: #fff;
+}
+.ourcompany h5, .support h5 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+.ourcompany ul, .support ul {
+    padding: 0 0 0 3px;
+    margin: 0;
+}
+.ourcompany ul li, .support ul li{
+    list-style-type: none;
+    padding: 8px 0;
+    font-size: 18px;
+    font-weight: 400;
+}
+.newletter h5 {
+    color: #fff;
+    font-size: 24px;
+    font-weight: 600;
+}
+.searchgame .form-control {
+    background-color: #CC292914;
+    padding: 12px 0 12px 23px;
+    color: #fff;
+    border-radius: 8px;
+    border-color: #cc2929;
+}
+.searchgame {
+    position: relative;
+    margin-top: 30px;
+}
+.searchgame span {
+    position: absolute;
+    top: 4px;
+    right: 7px;
+    background-color: #000;
+    background: linear-gradient(180deg, #CC2929 0%, #A61919 100%);
+    padding: 7px 20px 7px 20px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+}
+.searchgame .form-control::placeholder {
+    color: #9fa5a8;
+  }
+  .newletter p {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    padding-top: 30px;
+}
+.newletter ul {
+    padding: 0;
+    margin: 0;
+    display: flex;
+}
+.newletter ul li {
+    list-style-type: none;
+    padding-right: 21px;
+}
+.newletter ul li svg {
+    height: 20px;
+    width: 20px;
+    fill: #fff;
+}
+.newletter ul li a {
+    border: 1px solid #cc2929;
+    padding: 10px 0px 0 0px;
+    border-radius: 8px;
+    height: 40px;
+    display: flex;
+    width: 40px;
+    justify-content: center;
+    text-align: center;
+    transition: all .3s ease-out .4s;
+}
+.newletter ul li a:hover{
+    background: linear-gradient(180deg, #CC2929 0%, #A61919 100%);
+    transition: all .3s ease-out .4s;
+}
+.newletter ul li a:hover svg{
+    fill: #FFF;
+}
+section.footerbottom {
+    border: 1px solid #CC292929;
+    padding: 30px 0;
+}
+.allrightfooter p {
+    margin: 0;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+}
+.allrightfooter p span {
+    color: #CC2929;
+}
+.termscondtions ul {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    color: #fff;
+    justify-content: end;
+}
+.termscondtions ul li {
+    list-style-type: none;
+    padding: 0 0 0 50px;
+    font-size: 18px;
+    font-weight: 400;
+    cursor: pointer;
+}
+@media screen and (max-width: 991px) {
+    .allrightfooter p {
+        text-align: center;
+    }
+    .termscondtions ul {
+        justify-content: center;
+    }
+    .termscondtions {
+        margin-top: 10px;
+    }
+    section.footerbottom {
+        border: 1px solid #37d97314;
+        padding: 10px 0;
+    }
+}
+@media screen and (max-width: 576px) {
+    .ourcompany h5, .support h5 {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+    .ourcompany ul li, .support ul li {
+        list-style-type: none;
+        padding: 5px 0;
+        font-size: 16px;
+        font-weight: 400;
+    }
+    .ourcompany, .support {
+        color: #fff;
+        margin-top: 30px;
+    }
+    .newletter h5 {
+        font-size: 20px;
+        margin-top: 30px;
+    }
+    .allrightfooter p {
+        margin: 0;
+        color: #fff;
+        font-size: 14px;
+        font-weight: bold;
+        text-align: center;
+    }
+    .termscondtions ul {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        color: #fff;
+        justify-content: center;
+    }
+    .termscondtions ul li {
+        list-style-type: none;
+        padding: 0 0 0 20px;
+        font-size: 18px;
+        font-weight: 400;
+        cursor: pointer;
+    }
+    
+}
+.subscribe-btn {
+    background: #007bff;
+    border: none;
+    color: white;
+    padding: 0.375rem 0.75rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.subscribe-btn:hover {
+    background: #0056b3;
+}
+
+.message {
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    border-radius: 4px;
+}
+
+.message.success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+}

@@ -1,0 +1,8 @@
+@media screen and (max-width: 991px) {
+    .navbar, .footermain, .footerbottom{
+       display: none;
+    }
+  }
+  .navbar, .footermain, .footerbottom{
+   display: none;
+}

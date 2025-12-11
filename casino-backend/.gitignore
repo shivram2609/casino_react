@@ -1,0 +1,23 @@
+node_modules
+.env
+dist
+logs
+package-lock.json
+authenticate.txt
+authenticate2.txt
+betresult.txt
+refundBet.txt
+errors.txt
+
+# PopOk logs
+popok_*.txt
+popok_errors.txt
+
+# Fazi logs
+fazi_*.txt
+fazi_errors.txt
+
+# Mascot logs
+mascot_*.txt
+mascot_errors.txt
+mascot_key.pem

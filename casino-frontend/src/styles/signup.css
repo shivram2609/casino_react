@@ -1,0 +1,110 @@
+.signupform {
+    color: #fff;
+    background-color: #141414;
+    padding: 30px;
+    border-radius: 20px;
+}
+.signupmain{
+    padding: 4rem 0;
+}
+.signupform h2 {
+    text-align: center;
+    padding-bottom: 26px;
+    font-size: 40px;
+    font-weight: bold;
+}
+.signupform .form-group .form-control {
+    border: 1px solid #cc2929;
+    background-color: transparent;
+    border-radius: 12px;
+    padding: 8px 0 8px 10px;
+    color: #fff;
+}
+.signupform .PhoneInputInput{
+    border: 1px solid #cc2929;
+    background-color: transparent;
+    padding: 8px 0 8px 10px;
+    border-radius: 12px;
+    color: #fff;
+}
+.signupform .selectcurrency {
+    background-color: #000;
+    border: 1px solid #cc2929;
+    color: #fff;
+    width: 100%;
+    padding: 11px 0px 11px 10px;
+    border-radius: 12px;
+}
+.signupform .PhoneInputInput{
+    border: 1px solid #cc2929;
+    background-color: transparent;
+    padding: 8px 0 8px 10px;
+    border-radius: 12px;
+    color: #fff;
+}
+.signupform .selectcurrency {
+    background-color: #000;
+    border: 1px solid #cc2929;
+    color: #fff;
+    width: 100%;
+    padding: 11px 0px 11px 10px;
+    border-radius: 12px;
+}
+.signupform .PhoneInputCountry{
+    border: 1px solid #cc2929;
+    padding: 8px 8px 8px 10px;
+    border-radius: 12px;
+}
+.signupform .form-group label {
+    padding-bottom: 6px;
+}
+.signupform .form-group {
+    margin-bottom: 20px;
+}
+.signupform .btn-success {
+    background: #cc2929;
+    background: linear-gradient(#cc2929 0%, #a61919 100%);
+    color: #fff;
+    border: 0;
+    padding: 10px 0 10px 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+.signupform .btn-success:hover{
+    color: #000;
+}
+.signinaccount p {
+    margin: 0;
+    padding: 15px 0 0 0;
+    text-align: center;
+}
+.signinaccount p a {
+    background: linear-gradient(#cc2929 0%, #a61919 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 18px;
+    font-weight: bold;
+}
+.otpField {
+    /* margin: 0 0 0 10px; */
+    border: 1px solid #cc2929;
+    background-color: #0000;
+    padding: 8px 0 8px 10px;
+    border-radius: 12px;
+    color: #fff;
+}
+
+.passcode-input {
+    -webkit-text-security: disc; /* ✅ Hides input on Safari & Chrome */
+    
+    font-size: 20px; /* ✅ Makes it look like a normal password field */
+    letter-spacing: 3px; /* ✅ Adds spacing to mimic password dots */
+  }
+
+@media screen and (max-width: 767px) {
+    .signupform h2 {
+        padding-bottom: 20px;
+        font-size: 30px;
+        margin: 0;
+    }
+}
